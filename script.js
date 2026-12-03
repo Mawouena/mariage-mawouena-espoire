@@ -5,7 +5,6 @@
 const CONFIG = {
   // Début de la célébration (heure du Maroc, UTC+1 en décembre).
   // Programme : adoration à 13h00 ; bénédiction nuptiale vers 13h55–14h15.
-  // ⚠️ Les invitations affichent 13h00 : adaptez ici si vous préférez compter vers 13h00.
   startISO: "2026-12-26T13:00:00+01:00",
   startLabel: "13h00",
 
@@ -20,7 +19,7 @@ const CONFIG = {
 
   // Dossier Google Drive des photos (partagé en « Tous les utilisateurs disposant du lien »).
   // Il s'affiche sur le site à partir du jour de la cérémonie (ajoutez ?photos=1 à l'adresse pour le voir avant).
-  albumUrl: "https://drive.google.com/drive/folders/1zzSWdjg7MfBoSsXlEp2KA8Gc35DNnV-b?usp=sharing?photos=1",
+  albumUrl: "https://drive.google.com/drive/folders/1zzSWdjg7MfBoSsXlEp2KA8Gc35DNnV-b?usp=sharing",
 
   // Adresse de votre Google Apps Script (se termine par /exec) : elle sert à la fois
   // à la réservation des cadeaux ET à la réception des vœux/prières (voir README.md).

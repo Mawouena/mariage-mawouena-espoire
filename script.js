@@ -25,7 +25,7 @@ const CONFIG = {
   // Adresse de votre Google Apps Script (se termine par /exec) : elle sert à la fois
   // à la réservation des cadeaux ET à la réception des vœux/prières (voir README.md).
   // Laisser "" : la liste s'affiche mais la réservation et l'envoi des vœux restent désactivés.
-  sheetEndpoint: "",
+  sheetEndpoint: "https://script.google.com/macros/s/AKfycbxsM5LeMTtwEaBRCd9WuKtvIeckTS7BHrJ22C-KR4qXAoTOoMi2UtpmX1osBk54sFmuuw/exec",
 
   // Comptes pour les virements — laisser la liste vide [] pour masquer ce bloc.
   // ribGroups : découpage d'affichage du RIB (la valeur copiée reste sans espaces).

@@ -19,7 +19,7 @@ const CONFIG = {
 
   // Dossier Google Drive des photos (partagé en « Tous les utilisateurs disposant du lien »).
   // Il s'affiche sur le site à partir du jour de la cérémonie (ajoutez ?photos=1 à l'adresse pour le voir avant).
-  albumUrl: "https://drive.google.com/drive/folders/1zzSWdjg7MfBoSsXlEp2KA8Gc35DNnV-b?usp=sharing",
+  albumUrl: "https://drive.google.com/drive/folders/1zzSWdjg7MfBoSsXlEp2KA8Gc35DNnV-b?usp=sharing?photos=1",
 
   // Adresse de votre Google Apps Script (se termine par /exec) : elle sert à la fois
   // à la réservation des cadeaux ET à la réception des vœux/prières (voir README.md).

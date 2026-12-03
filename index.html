@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mawouéna & Espoire — 26 Décembre 2026</title>
+  <meta name="description" content="Faire-part de la bénédiction nuptiale de Mawouéna & Espoire, samedi 26 décembre 2026, EEAM Kénitra.">
+  <meta name="theme-color" content="#1f3a5f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="nav" id="nav">
+    <a href="#accueil" class="nav__logo">M &amp; E</a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#accueil">Accueil</a>
+      <a href="#invitation">Invitation</a>
+      <a href="#programme">Programme</a>
+      <a href="#lieu">Lieu</a>
+      <a href="#voeux">Vœux</a>
+      <a href="#photos">Photos</a>
+      <a href="#cadeaux" data-optional="gifts">Cadeaux</a>
+    </nav>
+    <button class="nav__burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section class="hero" id="accueil">
+      <div class="hero__inner">
+        <p class="eyebrow">✦ Bénédiction Nuptiale</p>
+        <h1>Mawouéna <span class="amp">&amp;</span> Espoire</h1>
+        <div class="divider">♦</div>
+        <p class="hero__date" id="heroDate">Samedi 26 Décembre 2026 · Kénitra, Maroc</p>
+        <p class="hero__text">
+          Deux cœurs, une promesse. C'est avec joie et reconnaissance envers Dieu
+          que nous vous invitons à partager avec nous ce moment de bénédiction de notre union.
+        </p>
+        <p class="verse">« L’Éternel a fait pour nous de grandes choses ; nous sommes dans la joie. »<span>Psaumes 126 : 3</span></p>
+        <div class="hero__cta">
+          <a class="btn btn--gold" href="#programme">Programme</a>
+          <a class="btn btn--ghost" href="#voeux">Laisser un vœu</a>
+          <a class="btn btn--ghost" id="liveBtn" href="#" target="_blank" rel="noopener" hidden>Suivre en direct</a>
+        </div>
+
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div><span id="cdDays">--</span><small>Jours</small></div>
+          <div><span id="cdHours">--</span><small>Heures</small></div>
+          <div><span id="cdMins">--</span><small>Min</small></div>
+          <div><span id="cdSecs">--</span><small>Sec</small></div>
+        </div>
+        <p class="countdown__done" id="cdDone" hidden>Nous y sommes — merci d'être avec nous ! 🕊️</p>
+      </div>
+    </section>
+
+    <!-- INVITATION -->
+    <section class="section section--alt" id="invitation">
+      <p class="eyebrow">✦ Faire-part ✦</p>
+      <h2>Invitation</h2>
+      <p class="section__sub">Vous êtes cordialement invité(e) à la bénédiction nuptiale de Mawouéna &amp; Espoire</p>
+      <div class="divider">♦</div>
+      <div class="posters">
+        <figure class="poster poster--wide">
+          <img src="assets/invitation-paysage.jpg" alt="Invitation à la bénédiction nuptiale de Mawouéna et Espoire, le 26 décembre 2026 à 13h00, EEAM Kénitra" loading="lazy">
+          <figcaption><a class="btn btn--gold" href="assets/invitation-paysage.jpg" download>⬇ Télécharger</a></figcaption>
+        </figure>
+        <figure class="poster">
+          <img src="assets/save-the-date.jpg" alt="Save the date : bénédiction nuptiale de Espoire et Mawouéna, 26 décembre 2026, EEAM Kénitra" loading="lazy">
+          <figcaption><a class="btn btn--gold" href="assets/save-the-date.jpg" download>⬇ Télécharger</a></figcaption>
+        </figure>
+        <figure class="poster">
+          <img src="assets/invitation-portrait.jpg" alt="Carton d'invitation à la bénédiction nuptiale, 26 décembre 2026, 13h00, EEAM Kénitra" loading="lazy">
+          <figcaption><a class="btn btn--gold" href="assets/invitation-portrait.jpg" download>⬇ Télécharger</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PROGRAMME -->
+    <section class="section" id="programme">
+      <p class="eyebrow">✦ Le Grand Jour ✦</p>
+      <h2>Programme</h2>
+      <p class="section__sub" id="progDate">Samedi 26 Décembre 2026 — Kénitra, Maroc</p>
+      <div class="divider">♦</div>
+
+      <div class="timeline">
+        <article class="card">
+          <div class="card__icon">⛪</div>
+          <div class="card__time" id="blessTime">13h00<br>–<br>15h00</div>
+          <div class="card__body">
+            <h3>Bénédiction Nuptiale</h3>
+            <p>Entrée des mariés · Exhortation · Échange des vœux &amp; des alliances · Prière de bénédiction · Sortie des mariés · Photos de groupe</p>
+            <p class="tag">📍 <span class="venueName">EEAM Kénitra</span></p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__icon">🥂</div>
+          <div class="card__time">À la<br>sortie</div>
+          <div class="card__body">
+            <h3>Collation</h3>
+            <p>Un moment simple et convivial pour partager un rafraîchissement et se féliciter ensemble.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- LIEU -->
+    <section class="section section--alt" id="lieu">
+      <p class="eyebrow">✦ Où nous retrouver ✦</p>
+      <h2>Lieu</h2>
+      <p class="section__sub" id="lieuDate">Samedi 26 Décembre · Kénitra, Maroc</p>
+      <div class="divider">♦</div>
+
+      <div class="place">
+        <div class="place__info">
+          <div class="card__icon">⛪</div>
+          <h3 class="venueName">EEAM Kénitra</h3>
+          <p id="venueAddress">Kénitra, Maroc</p>
+          <p>🕒 Bénédiction à <strong id="timeLabel">13h00</strong></p>
+          <p>📞 <a href="tel:+212702751602">+212 702751602</a></p>
+          <a class="btn btn--gold" id="mapLink" href="#" target="_blank" rel="noopener">📍 Voir l'itinéraire sur Google Maps</a>
+        </div>
+        <div class="place__map">
+          <iframe id="mapFrame" title="Carte du lieu de la bénédiction" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- VŒUX -->
+    <section class="section" id="voeux">
+      <p class="eyebrow">✦ Partagez votre amour ✦</p>
+      <h2>Vœux &amp; Messages</h2>
+      <p class="section__sub">Laissez un mot doux aux mariés — ils seront heureux de vous lire</p>
+      <div class="divider">♦</div>
+
+      <form class="form" id="wishForm" novalidate>
+        <label>Votre prénom
+          <input type="text" id="wishName" maxlength="40" required placeholder="Ex. Marie">
+        </label>
+        <label>Vous êtes…
+          <select id="wishSide">
+            <option value="Côté Marié">👨 Côté Marié</option>
+            <option value="Côté Mariée">👩 Côté Mariée</option>
+            <option value="Ami(e)s communs">🤝 Ami(e)s communs</option>
+            <option value="Famille">👨‍👩‍👧 Famille</option>
+          </select>
+        </label>
+        <label>Votre message
+          <textarea id="wishMsg" rows="4" maxlength="500" required placeholder="Que Dieu bénisse votre union…"></textarea>
+        </label>
+        <fieldset class="moods">
+          <legend>Votre humeur</legend>
+          <label><input type="radio" name="mood" value="❤️" checked><span>❤️</span></label>
+          <label><input type="radio" name="mood" value="🙏"><span>🙏</span></label>
+          <label><input type="radio" name="mood" value="🎉"><span>🎉</span></label>
+          <label><input type="radio" name="mood" value="😊"><span>😊</span></label>
+          <label><input type="radio" name="mood" value="🌹"><span>🌹</span></label>
+          <label><input type="radio" name="mood" value="✨"><span>✨</span></label>
+          <label><input type="radio" name="mood" value="🕊️"><span>🕊️</span></label>
+          <label><input type="radio" name="mood" value="💒"><span>💒</span></label>
+        </fieldset>
+        <button type="submit" class="btn btn--gold">💌 Envoyer mon vœu</button>
+        <p class="form__status" id="wishStatus" role="status"></p>
+      </form>
+
+      <div class="wishes" id="wishList"></div>
+    </section>
+
+    <!-- PHOTOS -->
+    <section class="section section--alt" id="photos">
+      <p class="eyebrow">✦ Souvenirs ✦</p>
+      <h2>Galerie Photos</h2>
+      <p class="section__sub">Les plus beaux clichés du grand jour</p>
+      <div class="divider">♦</div>
+
+      <div class="photos">
+        <div class="photos__icon">📷</div>
+        <p id="photosText">Les photos de la bénédiction seront disponibles ici après la cérémonie : chacun pourra parcourir le dossier et télécharger ses photos.</p>
+        <a class="btn btn--gold" id="albumBtn" href="#" target="_blank" rel="noopener" hidden>📂 Ouvrir le dossier photos</a>
+        <div class="drive" id="driveWrap" hidden>
+          <iframe id="driveFrame" title="Dossier photos Google Drive" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- CADEAUX (affiché seulement si cadeaux.js ou « transfers » sont renseignés) -->
+    <section class="section" id="cadeaux" hidden>
+      <p class="eyebrow">✦ Cadeaux ✦</p>
+      <h2>Cadeaux</h2>
+      <p class="section__sub">Votre présence est déjà le plus beau des cadeaux. Si vous souhaitez nous honorer davantage, voici comment faire.</p>
+      <div class="divider">♦</div>
+
+      <div class="gift__block" id="giftListBlock" hidden>
+        <h3 class="subhead">🎁 Liste de cadeaux</h3>
+        <p class="gift__help">Choisissez un cadeau : une fois qu'il est choisi, il n'est plus proposé aux autres invités.</p>
+        <p class="gift__notice" id="giftNotice" role="status" hidden></p>
+        <div class="giftgrid" id="giftGrid"></div>
+      </div>
+
+      <div class="gift__block" id="transferBlock" hidden>
+        <h3 class="subhead">💝 Contribuer par virement</h3>
+        <p class="gift__help">Enveloppe ou contribution libre : le montant est à votre convenance. Pour un virement, choisissez le compte qui correspond à votre pays de résidence.</p>
+        <div class="accounts" id="accountList"></div>
+      </div>
+    </section>
+
+    <dialog class="dialog" id="giftDialog" aria-labelledby="giftDialogTitle">
+      <form class="dialog__form" id="giftForm">
+        <p class="eyebrow">Je choisis</p>
+        <h3 id="giftDialogTitle"></h3>
+        <label>Votre nom et prénom
+          <input type="text" id="giftName" maxlength="80" required autocomplete="name">
+        </label>
+        <label>Téléphone ou e-mail (facultatif)
+          <input type="text" id="giftContact" maxlength="120" autocomplete="off">
+        </label>
+        <p class="form__status" id="giftFormStatus" role="alert"></p>
+        <div class="dialog__actions">
+          <button type="button" class="btn btn--outline" id="giftCancel">Annuler</button>
+          <button type="submit" class="btn btn--gold" id="giftConfirm">Je choisis ce cadeau</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="footer">
+    <div class="nav__logo">M &amp; E</div>
+    <p>Mawouéna &amp; Espoire</p>
+    <p class="footer__sub">Avec amour · <em>26 Décembre 2026</em> · Kénitra, Maroc</p>
+  </footer>
+
+  <script src="cadeaux.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

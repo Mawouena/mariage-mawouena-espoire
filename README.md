@@ -1,66 +1,74 @@
 # Mawouéna & Espoire — Site de la bénédiction nuptiale
 
-Site statique (HTML/CSS/JS, aucune dépendance) pour la bénédiction du **samedi 26 décembre 2026 à 13h00**, EEAM Kénitra.
+Site statique (HTML/CSS/JS, aucune dépendance) pour la bénédiction du **samedi 26 décembre 2026**, EEAM Kénitra.
+Adresse prévue : `https://mawouena.github.io/mariage-mawouena-espoire/`
 
-## Fichiers à connaître
-- `script.js` : bloc `CONFIG` en haut (heure, lieu, lien du dossier photos, réservation, virements).
-- `cadeaux.js` : la **liste des cadeaux** (une ligne par cadeau).
-- `reservations-apps-script.gs` : petit programme Google qui mémorise les cadeaux déjà choisis.
-- `assets/` : vos affiches et, si vous voulez, les photos des cadeaux.
+## Ce que voit l'invité
+1. **L'affiche « Save the Date »** en premier, plein écran. Elle est aussi l'image d'aperçu quand on partage le lien (WhatsApp, Facebook, Messenger…).
+2. Le mot d'accueil, le verset (Ps 126:3), le compte à rebours.
+3. Le **programme détaillé**, le **lieu** (carte + itinéraire), les **cartons d'invitation** à télécharger.
+4. **Cadeaux** : liste à réserver + virements Maroc / France.
+5. **Vœux & prières** (envoyés en privé dans votre Google Sheet) — un livre d'or physique sera aussi sur place.
+6. **Photos** : le dossier Drive apparaît le jour de la cérémonie.
 
-## 1. Liste de cadeaux avec réservation
-Quand un invité choisit un cadeau, il disparaît des choix des autres (grisé « Déjà choisi », placé en bas de liste). L'invité peut annuler son propre choix. Les noms ne sont **jamais affichés** aux autres invités : seuls vous les voyez, dans un Google Sheet.
+## Fichiers
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Contenu de la page (programme, textes…) |
+| `style.css` | Couleurs (tirées de l'affiche) et polices |
+| `script.js` | Bloc `CONFIG` en haut : heure, lieu, Drive, comptes bancaires, adresse du Google Sheet |
+| `cadeaux.js` | La liste des 24 cadeaux |
+| `reservations-apps-script.gs` | Le petit programme Google (réservations + vœux) |
+| `assets/` | `affiche.jpg` (accueil), `og-image.jpg` (aperçu du lien), cartons d'invitation |
 
-**Ajouter les cadeaux** : ouvrez `cadeaux.js` et ajoutez une ligne par cadeau :
+## Activer les réservations de cadeaux ET les vœux (une seule fois, ~10 min, gratuit)
+Le fichier **`Cadeaux-et-voeux-mariage.xlsx`** (fourni à part) est le classeur à mettre sur Drive.
+
+1. **Google Drive** → *Nouveau → Importer un fichier* → choisissez `Cadeaux-et-voeux-mariage.xlsx`.
+2. Double-cliquez dessus pour l'ouvrir (Google Sheets), puis menu **Fichier → Enregistrer en tant que feuille Google Sheets**. Un nouveau fichier Google Sheets s'ouvre : c'est celui-là qu'on garde. *(Sans cette conversion, le menu Apps Script n'existe pas.)*
+3. Dans ce Google Sheet : **Extensions → Apps Script**. Supprimez tout le code présent, ouvrez `reservations-apps-script.gs`, copiez tout son contenu, collez-le, puis cliquez sur **Enregistrer** (icône disquette).
+4. **Déployer → Nouveau déploiement** → roue crantée « Sélectionner le type » → **Application Web**.
+   - *Exécuter en tant que* : **Moi**
+   - *Qui a accès* : **Tout le monde**
+   - Cliquez sur **Déployer**, puis **Autoriser l'accès** (compte Google → « Paramètres avancés » → « Accéder à… (non sécurisé) » → Autoriser : c'est normal, c'est votre propre script).
+5. Copiez l'**URL de l'application Web** (elle se termine par `/exec`).
+6. Dans `script.js`, collez-la dans `sheetEndpoint: "https://script.google.com/macros/s/…/exec"`, puis envoyez le fichier sur GitHub.
+
+Ce que vous verrez dans le Google Sheet :
+- **Suivi cadeaux** : les 24 cadeaux, leur état (Libre / Réservé) et qui l'a choisi — mis à jour tout seul.
+- **Reservations** : une ligne par choix (nom, contact, date). Pour libérer un cadeau à la main, passez son *Statut* à « Annulé ».
+- **Voeux** : chaque vœu ou prière reçu, avec le nom, le type et le message. Visible par vous seul(e).
+
+Tant que `sheetEndpoint` est vide : la liste s'affiche, les boutons indiquent « Bientôt disponible » et l'envoi de vœux est désactivé.
+Pour essayer sans serveur, ajoutez `?demo=1` à l'adresse du site (les choix restent sur votre appareil).
+
+> Si vous modifiez plus tard le code Apps Script : **Déployer → Gérer les déploiements → ✏️ Modifier → Version : Nouvelle version → Déployer** (l'adresse reste la même).
+>
+> Anti-spam : un champ caché piège les robots. Chaque message est limité à 1000 caractères.
+
+## Modifier la liste des cadeaux
+Dans `cadeaux.js`, une ligne par cadeau (`id` unique et sans espaces, ne plus le changer une fois le site en ligne) :
 ```js
 { id: "mixeur", name: "Mixeur", desc: "Pour les smoothies", image: "assets/mixeur.jpg", link: "https://…" },
 ```
-(`id` unique et sans espaces ; `desc`, `image`, `link` facultatifs.) Votre liste de 24 articles y est déjà saisie. Pour qu'un article puisse être offert par plusieurs personnes (ex. des chaises), découpez-le en « Chaises (lot 1) », « Chaises (lot 2) »…
-
-**Activer la réservation partagée (une seule fois, ~5 min, gratuit)** :
-1. Sur sheets.google.com, créez un nouveau Google Sheet (nom libre, ex. « Cadeaux mariage »).
-2. Menu **Extensions → Apps Script**. Supprimez le code présent et collez tout le contenu de `reservations-apps-script.gs`. Enregistrez.
-3. **Déployer → Nouveau déploiement** → type **Application Web** → *Exécuter en tant que* : **Moi** → *Qui a accès* : **Tout le monde** → Déployer, puis acceptez les autorisations Google.
-4. Copiez l'URL qui se termine par `/exec` et collez-la dans `script.js` : `reservationEndpoint: "https://script.google.com/macros/s/…/exec"`.
-5. Un onglet `Reservations` se remplit tout seul : date, cadeau, nom, contact, statut.
-
-Tant que `reservationEndpoint` est vide, la liste s'affiche mais les boutons indiquent « Bientôt disponible ».
-Pour essayer sans serveur : ajoutez `?demo=1` à l'adresse du site (les choix restent sur votre appareil).
-
-> Si vous modifiez le code Apps Script plus tard, refaites **Déployer → Gérer les déploiements → Modifier → Nouvelle version**.
-
-## 2. Photos après la cérémonie (dossier Google Drive)
-1. Créez un dossier Drive, déposez-y les photos.
-2. Clic droit → **Partager** → Accès général : **Tous les utilisateurs disposant du lien** (Lecteur).
-3. Copiez le lien du dossier dans `albumUrl` (`script.js`).
-
-Le dossier s'affiche dans la page (grille de miniatures) avec un bouton « Ouvrir le dossier photos ». Chacun ouvre sa photo puis la télécharge.
-Astuce : un sous-dossier par moment (cérémonie, groupe, collation) aide les invités à retrouver leurs photos.
-
-## 3. Contribution par virement (Maroc / France)
-Dans `script.js`, remplissez `transfers` :
-```js
-transfers: [
-  { title: "Depuis le Maroc", holder: "Nom du titulaire", bank: "Banque", rib: "RIB 24 chiffres", note: "Indiquez votre nom en référence." },
-  { title: "Depuis la France / l'étranger", holder: "Nom du titulaire", bank: "Banque", iban: "FR76 …", bic: "XXXXXXXX", note: "Indiquez votre nom en référence." }
-]
-```
-Chaque numéro a un bouton « Copier ». Tant que la liste est vide, le bloc reste masqué.
-Ces coordonnées seront visibles par toute personne ayant le lien du site : un RIB/IBAN permet de recevoir de l'argent, pas d'en retirer, mais partagez le lien surtout à vos invités.
+Un article offert par plusieurs personnes (ex. des chaises) : découpez-le en « Chaises (lot 1) », « Chaises (lot 2) »… Ajoutez aussi la ligne dans l'onglet *Suivi cadeaux* (copiez les formules vers le bas) ; le site, lui, n'en dépend pas.
 
 ## Autres réglages (`script.js`)
-- `startISO`, `startLabel`, `endLabel` : heure (13h00, fin estimée 15h00).
-- `venueAddress`, `mapQuery` : adresse exacte de la paroisse pour la carte.
+- `startISO` / `startLabel` : début de la célébration. **Programme : 12h00 (adoration), bénédiction vers 12h55 ; les invitations affichent 13h00.** Mettez-les en cohérence avant de partager le lien.
+- `venueAddress`, `mapQuery` : adresse exacte de la paroisse pour la carte intégrée (le bouton « Itinéraire » utilise déjà votre lien Google Maps).
 - `liveUrl` : lien Google Meet pour suivre à distance (bouton masqué si vide).
-- `wishesEndpoint` : adresse Formspree pour recevoir les vœux par e-mail.
-- Couleurs : `--blue` et `--gold` (jaune moutarde) en haut de `style.css`.
+- `albumUrl` : dossier Drive des photos (partagé en « Tous les utilisateurs disposant du lien »). Il s'affiche à partir de 6 h avant la cérémonie ; `?photos=1` à la fin de l'adresse permet de le voir avant.
+- `transfers` : comptes bancaires. Ajoutez `bic: "…"` pour afficher le BIC.
+- Couleurs et polices : variables en haut de `style.css`.
 
 ## Mise en ligne sur GitHub Pages
-1. Sur github.com/Mawouena : **New repository** → `mariage-mawouena-espoire` → Public → Create.
-2. Déposez tous les fichiers et le dossier `assets` (**Add file → Upload files**), puis Commit.
-3. **Settings → Pages** → *Deploy from a branch* → `main` / `(root)` → Save.
+1. Sur github.com/Mawouena : dépôt public `mariage-mawouena-espoire`.
+2. Déposez tous les fichiers **et le dossier `assets`** (*Add file → Upload files*), puis *Commit changes*.
+3. *Settings → Pages* → *Deploy from a branch* → `main` / `(root)` → Save.
 4. Après ~1 minute : `https://mawouena.github.io/mariage-mawouena-espoire/`
 
-## Limites à connaître
-- Les vœux s'affichent sur l'appareil de chaque visiteur ; sans `wishesEndpoint`, les mariés ne les reçoivent pas.
-- Site statique : pas d'espace administrateur ni de plan de tables (inutiles ici).
+**Aperçu du lien :** si vous changez le nom du dépôt, remplacez l'adresse dans les balises `og:url`, `og:image` et `twitter:image` de `index.html`. WhatsApp garde un aperçu en cache : après une modification, ajoutez `?v=2` au lien partagé pour le rafraîchir.
+
+## À savoir
+- Les coordonnées bancaires sont visibles par toute personne ayant le lien : ne partagez le lien qu'à vos invités.
+- Site statique : pas d'espace administrateur ; tout se lit dans le Google Sheet.

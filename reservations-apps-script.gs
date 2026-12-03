@@ -1,13 +1,16 @@
 /**
- * Réservation des cadeaux — Google Apps Script lié à un Google Sheet.
- * Mode d'emploi complet : README.md, section « Cadeaux ».
+ * Site de mariage Mawouéna & Espoire — réservation des cadeaux + vœux/prières.
+ * À coller dans « Extensions → Apps Script » d'un Google Sheet NATIF
+ * (voir README.md ou GUIDE-GOOGLE-SHEET.md).
  *
- * - GET  : renvoie la liste des identifiants de cadeaux déjà choisis (sans aucun nom).
- * - POST : { action: "reserve", id, label, name, contact, token }  → réserve si le cadeau est libre
- *          { action: "cancel",  id, token }                        → annule, seulement avec le jeton de l'invité
- * Les noms et contacts restent dans la feuille « Reservations », visibles uniquement par vous.
+ * - GET  : renvoie la liste des identifiants de cadeaux déjà choisis (aucun nom).
+ * - POST : { action: "reserve", id, label, name, contact, token } → réserve si le cadeau est libre
+ *          { action: "cancel",  id, token }                       → annule (jeton de l'invité requis)
+ *          { action: "wish",    name, kind, message, website }    → enregistre un vœu / une prière
+ * Les noms, contacts et messages restent dans le Sheet : vous seul(e) les voyez.
  */
 const SHEET_NAME = 'Reservations';
+const WISH_SHEET = 'Voeux';
 const STATUS_ON = 'Réservé';
 const STATUS_OFF = 'Annulé';
 
@@ -17,6 +20,17 @@ function sheet_() {
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
     sh.appendRow(['Date', 'ID cadeau', 'Cadeau', 'Nom', 'Contact', 'Jeton', 'Statut']);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function wishSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(WISH_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(WISH_SHEET);
+    sh.appendRow(['Date', 'Nom', 'Type', 'Message']);
     sh.setFrozenRows(1);
   }
   return sh;
@@ -51,6 +65,15 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000); // un seul invité à la fois : évite les doubles réservations
   try {
+    if (data.action === 'wish') {
+      if (data.website) return json_({ ok: true });           // champ piège anti-robots : on ignore sans rien écrire
+      const message = safe_(data.message, 1000);
+      if (!message) return json_({ ok: false, error: 'missing' });
+      const kind = data.kind === 'Prière' ? 'Prière' : 'Vœu';
+      wishSheet_().appendRow([new Date(), safe_(data.name, 80) || 'Anonyme', kind, message]);
+      return json_({ ok: true });
+    }
+
     const sh = sheet_();
     const values = sh.getDataRange().getValues();
     const id = String(data.id || '').slice(0, 60);

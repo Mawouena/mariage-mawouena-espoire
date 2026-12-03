@@ -3,56 +3,50 @@
    (la liste des cadeaux se trouve dans le fichier cadeaux.js)
    ===================================================== */
 const CONFIG = {
-  // Date et heure de la bénédiction (heure du Maroc, UTC+1 en décembre)
-  // Heure de début : 13h00 (selon les invitations) ; fin estimée 15h00
-  startISO: "2026-12-26T13:00:00+01:00",
-  startLabel: "13h00",
-  endLabel: "15h00",
+  // Début de la célébration (heure du Maroc, UTC+1 en décembre).
+  // Programme : adoration à 12h00 ; bénédiction nuptiale vers 12h55–13h15.
+  // ⚠️ Les invitations affichent 13h00 : adaptez ici si vous préférez compter vers 13h00.
+  startISO: "2026-12-26T12:00:00+01:00",
+  startLabel: "12h00",
 
   // Lieu
   venueName: "EEAM Kénitra",
   venueAddress: "Kénitra, Maroc",          // ← mettez l'adresse exacte de la paroisse
   mapQuery: "EEAM Kénitra Maroc",          // ← texte utilisé pour la carte intégrée
-  mapUrl: "https://maps.app.goo.gl/HXgkJa2NfwGNRgFg6", // ← lien exact de la paroisse (bouton « itinéraire »)
+  mapUrl: "https://maps.app.goo.gl/HXgkJa2NfwGNRgFg6", // ← lien exact (bouton « Itinéraire »)
 
   // Suivi en direct (ex. lien Google Meet) — laisser "" pour masquer le bouton
   liveUrl: "",
 
   // Dossier Google Drive des photos (partagé en « Tous les utilisateurs disposant du lien »).
-  // Collez le lien du dossier : https://drive.google.com/drive/folders/XXXXXXXX
-  // Laisser "" tant que le dossier n'existe pas.
+  // Il s'affiche sur le site à partir du jour de la cérémonie (ajoutez ?photos=1 à l'adresse pour le voir avant).
   albumUrl: "https://drive.google.com/drive/folders/1zzSWdjg7MfBoSsXlEp2KA8Gc35DNnV-b?usp=sharing",
 
-  // Réception des vœux : créez un formulaire gratuit sur https://formspree.io
-  // et collez l'adresse ici (ex. "https://formspree.io/f/xxxxxxx").
-  // Laisser "" : les vœux restent seulement affichés sur l'appareil de l'invité.
-  wishesEndpoint: "",
+  // Adresse de votre Google Apps Script (se termine par /exec) : elle sert à la fois
+  // à la réservation des cadeaux ET à la réception des vœux/prières (voir README.md).
+  // Laisser "" : la liste s'affiche mais la réservation et l'envoi des vœux restent désactivés.
+  sheetEndpoint: "",
 
-  // Réservation des cadeaux partagée entre tous les invités :
-  // collez ici l'adresse de l'application Google Apps Script (voir README.md, étape « Cadeaux »).
-  // Laisser "" : la liste s'affiche, mais la réservation reste désactivée.
-  reservationEndpoint: "",
-
-  // Contribution par virement — laisser la liste vide [] pour masquer ce bloc.
-  // Exemple (à remplacer par vos vraies coordonnées) :
-  // { title: "Depuis le Maroc", holder: "Nom du titulaire", bank: "Nom de la banque",
-  //   rib: "RIB 24 chiffres", note: "Indiquez votre nom en référence du virement." },
-  // { title: "Depuis la France / l'étranger", holder: "Nom du titulaire", bank: "Nom de la banque",
-  //   iban: "FR76 …", bic: "XXXXXXXX", note: "Indiquez votre nom en référence du virement." }
+  // Comptes pour les virements — laisser la liste vide [] pour masquer ce bloc.
+  // ribGroups : découpage d'affichage du RIB (la valeur copiée reste sans espaces).
   transfers: [
     {
+      tag: "Maroc",
       title: "Depuis le Maroc",
       holder: "Melchisédek LOUNKOU",
       rib: "011330000012200000373852",
-      note: "Indiquez votre nom en référence du virement."
+      ribGroups: [3, 3, 16, 2],
+      note: "Merci d'indiquer votre nom en référence du virement."
     },
     {
+      tag: "France · Étranger",
       title: "Depuis la France / l'étranger",
       holder: "Marie DJIKPO",
       bank: "BNP Paribas — Orvault Pt Cens (01949)",
       rib: "30004019490000076440769",
+      ribGroups: [5, 5, 11, 2],
       iban: "FR7630004019490000076440769",
-      note: "Indiquez votre nom en référence du virement."
+      note: "Merci d'indiquer votre nom en référence du virement."
     }
   ]
 };
@@ -62,7 +56,9 @@ const CONFIG = {
    ===================================================== */
 (function () {
   const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
   const start = new Date(CONFIG.startISO);
+  const endpoint = CONFIG.sheetEndpoint || "";
 
   function el(tag, cls, text) {
     const n = document.createElement(tag);
@@ -70,18 +66,18 @@ const CONFIG = {
     if (text != null) n.textContent = text;
     return n;
   }
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-  /* Textes dépendant de la config */
+  /* ---------- Textes dépendant de la config ---------- */
   const longDate = new Intl.DateTimeFormat("fr-FR", {
     weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Casablanca"
   }).format(start);
-  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-  $("heroDate").textContent = cap(longDate) + " · Kénitra, Maroc";
-  $("progDate").textContent = cap(longDate) + " — Kénitra, Maroc";
-  $("blessTime").innerHTML = CONFIG.startLabel + "<br>–<br>" + CONFIG.endLabel;
+  $("heroDate").textContent = cap(longDate) + " · " + CONFIG.venueName;
+  $("progDate").textContent = cap(longDate) + " · Début de la célébration à " + CONFIG.startLabel;
+  $("lieuDate").textContent = cap(longDate);
   $("timeLabel").textContent = CONFIG.startLabel;
-  document.querySelectorAll(".venueName").forEach((el) => (el.textContent = CONFIG.venueName));
+  document.querySelectorAll(".venueName").forEach((n) => (n.textContent = CONFIG.venueName));
   $("venueAddress").textContent = CONFIG.venueAddress;
 
   const q = encodeURIComponent(CONFIG.mapQuery);
@@ -90,12 +86,13 @@ const CONFIG = {
 
   if (CONFIG.liveUrl) { $("liveBtn").href = CONFIG.liveUrl; $("liveBtn").hidden = false; }
 
-  /* Photos : dossier Google Drive */
-  if (CONFIG.albumUrl) {
+  /* ---------- Photos : dossier Google Drive (affiché le jour J) ---------- */
+  const photosOpen = new Date() >= new Date(start.getTime() - 6 * 3600 * 1000) || params.has("photos");
+  if (CONFIG.albumUrl && photosOpen) {
     $("albumBtn").href = CONFIG.albumUrl;
     $("albumBtn").hidden = false;
     $("photosText").textContent =
-      "Retrouvez ici les photos de la bénédiction : parcourez le dossier, ouvrez votre photo puis téléchargez-la.";
+      "Parcourez le dossier, ouvrez votre photo puis téléchargez-la. Merci d'avoir partagé ce moment avec nous !";
     const m = CONFIG.albumUrl.match(/\/folders\/([A-Za-z0-9_-]+)/) || CONFIG.albumUrl.match(/[?&]id=([A-Za-z0-9_-]+)/);
     if (m) {
       $("driveFrame").src = "https://drive.google.com/embeddedfolderview?id=" + m[1] + "#grid";
@@ -103,7 +100,7 @@ const CONFIG = {
     }
   }
 
-  /* Copier dans le presse-papiers */
+  /* ---------- Copier dans le presse-papiers ---------- */
   function copyButton(value, label) {
     const b = el("button", "btn btn--outline btn--small", "📋 " + label);
     b.type = "button";
@@ -121,37 +118,57 @@ const CONFIG = {
     return b;
   }
 
-  /* Cadeaux : virements */
+  /* ---------- Virements : cartes bancaires ---------- */
+  const BANK_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v7M9.5 10v7M14.5 10v7M19 10v7"/><path d="M3 20h18"/><path d="M4 17h16"/></svg>';
+
+  const groupBy = (s, sizes) => {
+    const out = []; let i = 0;
+    (sizes || []).forEach((n) => { out.push(s.slice(i, i + n)); i += n; });
+    if (i < s.length) out.push(s.slice(i));
+    return out.join(" ");
+  };
+  const groupIban = (s) => s.replace(/(.{4})/g, "$1 ").trim();
+
   const transfers = Array.isArray(CONFIG.transfers) ? CONFIG.transfers : [];
-  const ACCOUNT_FIELDS = [
-    ["holder", "Titulaire", false],
-    ["bank", "Banque", false],
-    ["rib", "RIB", true],
-    ["iban", "IBAN", true],
-    ["bic", "BIC / SWIFT", true]
-  ];
   transfers.forEach((acc) => {
-    const box = el("article", "account");
-    box.appendChild(el("h4", null, acc.title || "Virement"));
-    ACCOUNT_FIELDS.forEach(([key, label, copy]) => {
-      if (!acc[key]) return;
-      const row = el("div", "account__row");
-      row.appendChild(el("span", "account__label", label));
-      row.appendChild(el("span", "account__value", acc[key]));
-      if (copy) row.appendChild(copyButton(acc[key], "Copier"));
-      box.appendChild(row);
-    });
-    if (acc.note) box.appendChild(el("p", "account__note", acc.note));
-    $("accountList").appendChild(box);
+    const card = el("article", "bank");
+
+    const head = el("header", "bank__head");
+    const logo = el("span", "bank__logo"); logo.innerHTML = BANK_ICON;
+    const titles = el("div");
+    titles.appendChild(el("div", "bank__tag", acc.tag || "Virement"));
+    titles.appendChild(el("h4", null, acc.title || "Virement bancaire"));
+    head.appendChild(logo); head.appendChild(titles);
+    card.appendChild(head);
+
+    const body = el("div", "bank__body");
+    function row(label, shown, copyValue, isNumber) {
+      const r = el("div", "bank__row");
+      r.appendChild(el("span", "bank__label", label));
+      r.appendChild(el("span", "bank__value" + (isNumber ? " bank__value--num" : ""), shown));
+      if (copyValue) r.appendChild(copyButton(copyValue, "Copier le " + label));
+      body.appendChild(r);
+    }
+    if (acc.holder) row("Titulaire", acc.holder);
+    if (acc.bank) row("Banque", acc.bank);
+    if (acc.rib) row("RIB", groupBy(acc.rib, acc.ribGroups), acc.rib, true);
+    if (acc.iban) row("IBAN", groupIban(acc.iban), acc.iban, true);
+    if (acc.bic) row("BIC", acc.bic, acc.bic, true);
+    if (acc.note) body.appendChild(el("p", "bank__note", acc.note));
+    card.appendChild(body);
+
+    $("accountList").appendChild(card);
   });
   if (transfers.length) $("transferBlock").hidden = false;
 
-  /* Cadeaux : liste avec réservation */
+  /* ---------- Cadeaux : liste avec réservation ---------- */
   const gifts = (typeof GIFT_LIST !== "undefined" && Array.isArray(GIFT_LIST) ? GIFT_LIST : [])
     .filter((g) => g && g.id && g.name)
     .map((g) => Object.assign({}, g, { id: String(g.id) }));
-  const hasBackend = !!CONFIG.reservationEndpoint;
-  const demo = new URLSearchParams(location.search).has("demo"); // ?demo=1 : test local sans serveur
+  const hasBackend = !!endpoint;
+  const demo = params.has("demo"); // ?demo=1 : test sans serveur (choix gardés sur l'appareil)
   const canReserve = hasBackend || demo;
   const MINE_KEY = "cadeaux-choisis-mawouena-espoire";
   const DEMO_KEY = "cadeaux-demo-mawouena-espoire";
@@ -166,7 +183,7 @@ const CONFIG = {
   };
 
   async function post(payload) {
-    const r = await fetch(CONFIG.reservationEndpoint, {
+    const r = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" }, // évite la requête préliminaire CORS
       body: JSON.stringify(payload)
@@ -175,8 +192,8 @@ const CONFIG = {
   }
   async function fetchReserved() {
     if (hasBackend) {
-      const sep = CONFIG.reservationEndpoint.indexOf("?") === -1 ? "?" : "&";
-      const r = await fetch(CONFIG.reservationEndpoint + sep + "t=" + Date.now());
+      const sep = endpoint.indexOf("?") === -1 ? "?" : "&";
+      const r = await fetch(endpoint + sep + "t=" + Date.now());
       const d = await r.json();
       if (!d || !d.ok || !Array.isArray(d.reserved)) throw new Error("réponse invalide");
       return d.reserved.map(String);
@@ -209,6 +226,12 @@ const CONFIG = {
     const mine = readJSON(MINE_KEY);
     const list = gifts.slice().sort((a, b) => Number(reserved.has(a.id)) - Number(reserved.has(b.id)));
 
+    if (canReserve) {
+      const free = gifts.filter((g) => !reserved.has(g.id)).length;
+      $("giftCount").textContent = free + " cadeau" + (free > 1 ? "x" : "") + " encore disponible" + (free > 1 ? "s" : "") + " sur " + gifts.length;
+      $("giftCount").hidden = false;
+    }
+
     list.forEach((g) => {
       const taken = reserved.has(g.id);
       const isMine = taken && !!mine[g.id];
@@ -220,30 +243,34 @@ const CONFIG = {
         card.appendChild(img);
       }
       const body = el("div", "giftcard__body");
-      body.appendChild(el("h4", null, g.name));
-      if (g.desc) body.appendChild(el("p", "giftcard__desc", g.desc));
+      const top = el("div");
+      top.appendChild(el("h4", null, g.name));
+      if (g.desc) top.appendChild(el("p", "giftcard__desc", g.desc));
       if (g.link && /^https?:\/\//i.test(g.link)) {
         const a = el("a", "giftcard__link", "Voir le modèle ↗");
         a.href = g.link; a.target = "_blank"; a.rel = "noopener";
-        body.appendChild(a);
+        top.appendChild(a);
       }
+      body.appendChild(top);
 
+      const actions = el("div");
       if (isMine) {
-        body.appendChild(el("p", "giftcard__mine", "✅ Vous avez choisi ce cadeau"));
+        actions.appendChild(el("p", "giftcard__mine", "✅ Vous avez choisi ce cadeau"));
         const c = el("button", "btn btn--outline btn--small", "Annuler mon choix");
         c.type = "button";
         c.addEventListener("click", () => onCancel(g));
-        body.appendChild(c);
+        actions.appendChild(c);
       } else if (taken) {
         const b = el("button", "btn btn--small", "Déjà choisi 🎁");
         b.type = "button"; b.disabled = true;
-        body.appendChild(b);
+        actions.appendChild(b);
       } else {
         const b = el("button", "btn btn--gold btn--small", canReserve ? "Je choisis ce cadeau" : "Bientôt disponible");
         b.type = "button"; b.disabled = !canReserve;
         b.addEventListener("click", () => openDialog(g));
-        body.appendChild(b);
+        actions.appendChild(b);
       }
+      body.appendChild(actions);
       card.appendChild(body);
       grid.appendChild(card);
     });
@@ -343,13 +370,15 @@ const CONFIG = {
     document.querySelectorAll('[data-optional="gifts"]').forEach((n) => (n.hidden = true));
   }
 
-  /* Compte à rebours */
+  /* ---------- Compte à rebours ---------- */
   const pad = (n) => String(n).padStart(2, "0");
+  let timer = null;
   function tick() {
     const diff = start - new Date();
     if (diff <= 0) {
       $("countdown").hidden = true;
       $("cdDone").hidden = false;
+      if (timer) clearInterval(timer);
       return;
     }
     const s = Math.floor(diff / 1000);
@@ -359,76 +388,48 @@ const CONFIG = {
     $("cdSecs").textContent = pad(s % 60);
   }
   tick();
-  setInterval(tick, 1000);
+  timer = setInterval(tick, 1000);
 
-  /* Menu mobile */
+  /* ---------- Menu mobile ---------- */
   const burger = $("burger"), links = $("navLinks");
+  function closeMenu() { links.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
   burger.addEventListener("click", () => {
     const open = links.classList.toggle("open");
     burger.setAttribute("aria-expanded", String(open));
   });
-  links.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") { links.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
-  });
+  links.addEventListener("click", (e) => { if (e.target.tagName === "A") closeMenu(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
-  /* Vœux */
-  const STORE = "voeux-mawouena-espoir";
-  const load = () => { try { return JSON.parse(localStorage.getItem(STORE)) || []; } catch (e) { return []; } };
-  const save = (arr) => { try { localStorage.setItem(STORE, JSON.stringify(arr)); } catch (e) {} };
-
-  function render() {
-    const list = $("wishList");
-    list.textContent = "";
-    load().slice().reverse().forEach((w) => {
-      const card = document.createElement("article");
-      card.className = "wish";
-      const head = document.createElement("div");
-      head.className = "wish__head";
-      const name = document.createElement("span");
-      name.className = "wish__name";
-      name.textContent = w.mood + " " + w.name;
-      const side = document.createElement("span");
-      side.className = "wish__side";
-      side.textContent = w.side;
-      head.appendChild(name); head.appendChild(side);
-      const msg = document.createElement("p");
-      msg.className = "wish__msg";
-      msg.textContent = w.msg;
-      card.appendChild(head); card.appendChild(msg);
-      list.appendChild(card);
-    });
+  /* ---------- Vœux & prières : envoyés en privé vers votre Google Sheet ---------- */
+  const wishStatus = $("wishStatus");
+  function wishMsg(text, kind) {
+    wishStatus.textContent = text;
+    wishStatus.className = "form__status" + (kind ? " is-" + kind : "");
   }
-  render();
+  if (!hasBackend && !demo) {
+    $("wishSend").disabled = true;
+    wishMsg("L'envoi de vœux et de prières ouvrira très bientôt. Merci de votre patience 🙏");
+  }
 
   $("wishForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const status = $("wishStatus");
     const name = $("wishName").value.trim();
     const msg = $("wishMsg").value.trim();
-    if (!name || !msg) { status.textContent = "Merci de renseigner votre prénom et votre message."; return; }
+    const kind = (document.querySelector('input[name="kind"]:checked') || {}).value || "Vœu";
+    if (!msg) { wishMsg("Merci d'écrire votre message.", "err"); return; }
 
-    const wish = {
-      name, msg,
-      side: $("wishSide").value,
-      mood: (document.querySelector('input[name="mood"]:checked') || {}).value || "❤️"
-    };
-
-    let sent = false;
-    if (CONFIG.wishesEndpoint) {
-      try {
-        const r = await fetch(CONFIG.wishesEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(wish)
-        });
-        sent = r.ok;
-      } catch (err) { sent = false; }
+    $("wishSend").disabled = true;
+    wishMsg("Envoi en cours…");
+    try {
+      if (hasBackend) {
+        const res = await post({ action: "wish", name, kind, message: msg, website: $("wishWebsite").value });
+        if (!res || !res.ok) throw new Error("échec");
+      }
+      $("wishForm").reset();
+      wishMsg("Merci" + (name ? " " + name.split(" ")[0] : "") + " ! " + (kind === "Prière" ? "Votre prière nous est bien parvenue" : "Votre vœu nous est bien parvenu") + " 💌", "ok");
+    } catch (err) {
+      wishMsg("L'envoi a échoué. Vérifiez votre connexion puis réessayez.", "err");
     }
-
-    const all = load(); all.push(wish); save(all); render();
-    $("wishForm").reset();
-    status.textContent = CONFIG.wishesEndpoint && !sent
-      ? "Votre vœu est affiché ici, mais l'envoi aux mariés a échoué. Réessayez plus tard."
-      : "Merci ! Votre vœu a bien été enregistré 💌";
+    $("wishSend").disabled = false;
   });
 })();

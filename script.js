@@ -19,7 +19,7 @@ const CONFIG = {
 
   // Dossier Google Drive des photos (partagé en « Tous les utilisateurs disposant du lien »).
   // Il s'affiche sur le site à partir du jour de la cérémonie (ajoutez ?photos=1 à l'adresse pour le voir avant).
-  albumUrl: "https://drive.google.com/drive/folders/1zzSWdjg7MfBoSsXlEp2KA8Gc35DNnV-b?usp=sharing?photos=1",
+  albumUrl: "https://drive.google.com/drive/folders/1zzSWdjg7MfBoSsXlEp2KA8Gc35DNnV-b?usp=sharing",
 
   // Adresse de votre Google Apps Script (se termine par /exec) : elle sert à la fois
   // à la réservation des cadeaux ET à la réception des vœux/prières (voir README.md).
@@ -85,13 +85,12 @@ const CONFIG = {
 
   if (CONFIG.liveUrl) { $("liveBtn").href = CONFIG.liveUrl; $("liveBtn").hidden = false; }
 
-  /* ---------- Photos : dossier Google Drive (affiché le jour J) ---------- */
-  const photosOpen = new Date() >= new Date(start.getTime() - 6 * 3600 * 1000) || params.has("photos");
-  if (CONFIG.albumUrl && photosOpen) {
+  /* ---------- Photos : dossier Google Drive (cadre toujours visible ; les photos s'y affichent dès qu'elles sont ajoutées au dossier) ---------- */
+  if (CONFIG.albumUrl) {
     $("albumBtn").href = CONFIG.albumUrl;
     $("albumBtn").hidden = false;
     $("photosText").textContent =
-      "Parcourez le dossier, ouvrez votre photo puis téléchargez-la. Merci d'avoir partagé ce moment avec nous !";
+      "Les photos s'affichent ici dès qu'elles sont ajoutées au dossier. Ouvrez une photo pour la voir en grand et la télécharger.";
     const m = CONFIG.albumUrl.match(/\/folders\/([A-Za-z0-9_-]+)/) || CONFIG.albumUrl.match(/[?&]id=([A-Za-z0-9_-]+)/);
     if (m) {
       $("driveFrame").src = "https://drive.google.com/embeddedfolderview?id=" + m[1] + "#grid";

@@ -9,7 +9,7 @@ Adresse prévue : `https://mawouena.github.io/mariage-mawouena-espoire/`
 3. Le **programme détaillé**, le **lieu** (carte + itinéraire), les **cartons d'invitation** à télécharger.
 4. **Cadeaux** : liste à réserver + virements Maroc / France.
 5. **Vœux & prières** (envoyés en privé dans votre Google Sheet) — un livre d'or physique sera aussi sur place.
-6. **Photos** : le dossier Drive apparaît le jour de la cérémonie.
+6. **Photos** : l'aperçu du dossier Drive est toujours visible ; les photos s'y affichent dès qu'on en ajoute dans le dossier.
 
 ## Fichiers
 | Fichier | Rôle |
@@ -19,7 +19,7 @@ Adresse prévue : `https://mawouena.github.io/mariage-mawouena-espoire/`
 | `script.js` | Bloc `CONFIG` en haut : heure, lieu, Drive, comptes bancaires, adresse du Google Sheet |
 | `cadeaux.js` | La liste des 24 cadeaux |
 | `reservations-apps-script.gs` | Le petit programme Google (réservations + vœux) |
-| `assets/` | `affiche.jpg` (accueil), `og-image.jpg` (aperçu du lien), cartons d'invitation |
+| `assets/` | `affiche.jpg` (accueil), `save-the-date.jpg` (affiche d'origine), `og-image.jpg` (aperçu du lien), cartons d'invitation |
 
 ## Activer les réservations de cadeaux ET les vœux (une seule fois, ~10 min, gratuit)
 Le fichier **`Cadeaux-et-voeux-mariage.xlsx`** (fourni à part) est le classeur à mettre sur Drive.
@@ -54,10 +54,10 @@ Dans `cadeaux.js`, une ligne par cadeau (`id` unique et sans espaces, ne plus le
 Un article offert par plusieurs personnes (ex. des chaises) : découpez-le en « Chaises (lot 1) », « Chaises (lot 2) »… Ajoutez aussi la ligne dans l'onglet *Suivi cadeaux* (copiez les formules vers le bas) ; le site, lui, n'en dépend pas.
 
 ## Autres réglages (`script.js`)
-- `startISO` / `startLabel` : début de la célébration. **Programme : 12h00 (adoration), bénédiction vers 12h55 ; les invitations affichent 13h00.** Mettez-les en cohérence avant de partager le lien.
+- `startISO` / `startLabel` : début de la célébration (13h00 : adoration, bénédiction vers 13h55, fin de la cérémonie vers 14h45). Si vous changez l'heure, modifiez aussi les horaires du programme dans `index.html`.
 - `venueAddress`, `mapQuery` : adresse exacte de la paroisse pour la carte intégrée (le bouton « Itinéraire » utilise déjà votre lien Google Maps).
 - `liveUrl` : lien Google Meet pour suivre à distance (bouton masqué si vide).
-- `albumUrl` : dossier Drive des photos (partagé en « Tous les utilisateurs disposant du lien »). Il s'affiche à partir de 6 h avant la cérémonie ; `?photos=1` à la fin de l'adresse permet de le voir avant.
+- `albumUrl` : dossier Drive des photos (partagé en « Tous les utilisateurs disposant du lien »). Son aperçu est toujours affiché sur le site ; les photos y apparaissent dès qu'elles sont ajoutées au dossier (le dossier doit être partagé en « Tous les utilisateurs disposant du lien »).
 - `transfers` : comptes bancaires. Ajoutez `bic: "…"` pour afficher le BIC.
 - Couleurs et polices : variables en haut de `style.css`.
 

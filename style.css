@@ -78,6 +78,10 @@ a { color: inherit; }
   filter: blur(38px) brightness(.5) saturate(1.2);
   transform: scale(1.1);
 }
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; z-index: -1;
+  background: linear-gradient(180deg, transparent, var(--navy-950));
+}
 .hero__poster { margin: 0; line-height: 0; }
 .hero__poster img {
   display: block;
@@ -112,13 +116,13 @@ a { color: inherit; }
 .verse { max-width: 520px; margin: 24px auto 34px; font: italic 500 1.4rem/1.5 var(--font-title); color: #f6e7bd; }
 .verse span { display: block; margin-top: 6px; font: 700 .72rem var(--font-body); letter-spacing: 2px; text-transform: uppercase; color: var(--gold-300); font-style: normal; }
 
-.countdown { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 80px)); gap: 8px; justify-content: center; }
 .countdown div {
-  min-width: 80px; padding: 14px 10px; border-radius: 16px;
+  min-width: 0; padding: 12px 4px; border-radius: 14px; text-align: center;
   background: rgba(255, 255, 255, .07); border: 1px solid rgba(236, 200, 106, .4);
 }
-.countdown span { display: block; font: 600 2.1rem/1.1 var(--font-title); color: var(--gold-300); font-variant-numeric: tabular-nums; }
-.countdown small { font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; color: #cfd6ec; font-weight: 600; }
+.countdown span { display: block; font: 600 clamp(1.45rem, 7vw, 2.1rem)/1.1 var(--font-title); color: var(--gold-300); font-variant-numeric: tabular-nums; }
+.countdown small { font-size: clamp(.55rem, 2.3vw, .68rem); letter-spacing: clamp(.5px, .3vw, 2px); text-transform: uppercase; color: #cfd6ec; font-weight: 600; }
 .countdown__done { font: italic 600 1.6rem var(--font-title); color: var(--gold-300); }
 .welcome__cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; }
 
@@ -164,6 +168,8 @@ a { color: inherit; }
 .step--key .step__body { background: var(--navy-900); border-left-color: var(--gold-500); }
 .step--key .step__body h4 { color: var(--gold-300); }
 .step--key .step__body p { color: #d8def0; }
+.step--end .step__time b { background: var(--royal); color: #fff; }
+.step--end .step__body { background: var(--royal-soft); border-left-color: var(--royal); box-shadow: none; }
 .prog__note { margin-top: 14px; font-size: .85rem; color: var(--muted); text-align: center; font-style: italic; }
 
 .tiles { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
@@ -208,7 +214,7 @@ a { color: inherit; }
 .giftcard--taken img { filter: grayscale(1); }
 
 /* ---------- COMPTES BANCAIRES ---------- */
-.accounts { margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; text-align: left; }
+.accounts { margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 22px; text-align: left; }
 .bank { background: #fff; border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
 .bank__head {
   display: flex; align-items: center; gap: 14px; padding: 18px 20px; color: #fff;
@@ -292,7 +298,14 @@ a { color: inherit; }
   .step__body { padding: 12px 14px; }
   .step__body h4 { font-size: 1.2rem; }
   .drive iframe { height: 420px; }
+  .countdown { gap: 6px; }
   .form { padding: 22px 18px; }
+}
+
+@media (max-width: 360px) {
+  .bank { min-width: 0; }
+  .bank__body { padding: 8px 14px 18px; }
+  .bank__value--num { font-size: .98rem; letter-spacing: .02em; word-break: break-all; }
 }
 
 @media (prefers-reduced-motion: reduce) {

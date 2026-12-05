@@ -6,7 +6,7 @@ Adresse prévue : `https://mawouena.github.io/mariage-mawouena-espoire/`
 ## Ce que voit l'invité
 1. **L'affiche « Save the Date »**, précédée du seul titre « Bénédiction nuptiale », en premier, plein écran. Elle est aussi l'image d'aperçu quand on partage le lien (WhatsApp, Facebook, Messenger…).
 2. Le mot d'accueil, le verset (Ps 126:3), le compte à rebours.
-3. Le **programme détaillé**, le **lieu** (carte + itinéraire), les **cartons d'invitation** à télécharger.
+3. Le **programme détaillé**, le **lieu** (bouton « Itinéraire » vers Google Maps), les **cartons d'invitation** à télécharger.
 4. **Cadeaux** : liste à réserver, **suivi à distance** (Google Meet, Facebook, YouTube de l'EEAM Kénitra) et virements (Maroc : BMCE et CIH ; France : Wero puis virement bancaire).
 5. **Présence, vœux & prières** : un bloc bien visible pour confirmer « en présentiel » ou « en ligne », puis un vœu ou une prière facultatifs (tout est envoyé en privé dans votre Google Sheet) — un livre d'or physique sera aussi sur place.
 6. **Photos** : l'aperçu du dossier Drive est toujours visible ; les photos s'y affichent dès qu'on en ajoute dans le dossier.
@@ -57,7 +57,7 @@ Un article offert par plusieurs personnes (ex. des chaises) : découpez-le en «
 
 ## Autres réglages (`script.js`)
 - `startISO` / `startLabel` : début de la célébration (13h00 : adoration, bénédiction vers 13h55, fin de la cérémonie vers 14h45). Si vous changez l'heure, modifiez aussi les horaires du programme dans `index.html`.
-- `venueAddress`, `mapQuery` : adresse exacte de la paroisse pour la carte intégrée (le bouton « Itinéraire » utilise déjà votre lien Google Maps).
+- `mapUrl` : lien Google Maps ouvert par le bouton « Itinéraire » (aucune carte n'est intégrée au site).
 - `remote` : liens `meet`, `facebook`, `youtube` pour suivre la cérémonie à distance (un lien laissé vide n'est pas affiché).
 - `albumUrl` : dossier Drive des photos (partagé en « Tous les utilisateurs disposant du lien »). Son aperçu est toujours affiché sur le site ; les photos y apparaissent dès qu'elles sont ajoutées au dossier (le dossier doit être partagé en « Tous les utilisateurs disposant du lien »).
 - `transfers` : comptes. `group` ("maroc" ou "france") range la carte dans sa rubrique ; `kind: "wero"` + `phone` pour un transfert Wero ; `ribPending: true` affiche « Bientôt disponible » tant qu'un RIB manque. Ajoutez `bic: "…"` pour afficher le BIC.

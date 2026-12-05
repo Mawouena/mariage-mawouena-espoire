@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <a class="skip" href="#programme">Aller au programme</a>
@@ -162,10 +162,7 @@
           <p id="venueAddress">Kénitra, Maroc</p>
           <p>🕒 Début de la célébration à <strong id="timeLabel">13h00</strong></p>
           <p>📞 <a href="tel:+212702751602">+212 702751602</a></p>
-          <a class="btn btn--gold" id="mapLink" href="#" target="_blank" rel="noopener">📍 Itinéraire sur Google Maps</a>
-        </div>
-        <div class="place__map">
-          <iframe id="mapFrame" title="Carte du lieu de la bénédiction" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <a class="btn btn--gold" id="mapLink" href="https://maps.app.goo.gl/HXgkJa2NfwGNRgFg6" target="_blank" rel="noopener">📍 Itinéraire sur Google Maps</a>
         </div>
       </div>
     </section>
@@ -257,34 +254,39 @@
       </p>
       <div class="divider" aria-hidden="true">♦</div>
 
-      <form class="form" id="wishForm" novalidate>
+      <form class="form form--split" id="wishForm" novalidate>
         <div class="presence" id="presence" role="group" aria-labelledby="presenceTitle">
-          <h3 id="presenceTitle">✅ Confirmez votre présence</h3>
-          <p>Le samedi 26 décembre, vous serez avec nous…</p>
+          <p class="presence__kicker">✦ Réponse attendue ✦</p>
+          <h3 id="presenceTitle">Confirmez votre présence</h3>
+          <p class="presence__sub">Le samedi 26 décembre, je serai…</p>
           <div class="presence__choices">
             <label class="pchoice"><input type="radio" name="presence" value="Présentiel">
-              <span class="pchoice__box"><i aria-hidden="true">⛪</i><b>En présentiel</b><small>Je serai à l’église</small></span></label>
+              <span class="pchoice__box"><i aria-hidden="true">⛪</i><b>En présentiel</b><small>À l’église</small></span></label>
             <label class="pchoice"><input type="radio" name="presence" value="En ligne">
-              <span class="pchoice__box"><i aria-hidden="true">💻</i><b>En ligne</b><small>Je suivrai à distance</small></span></label>
+              <span class="pchoice__box"><i aria-hidden="true">💻</i><b>En ligne</b><small>À distance</small></span></label>
           </div>
-          <p class="presence__hint">Indiquez simplement votre nom ci-dessous, puis cliquez sur « Envoyer ».</p>
+          <label class="presence__name">Votre prénom (et nom)
+            <input type="text" id="wishName" maxlength="80" autocomplete="name" placeholder="Ex. Marie Dupont">
+          </label>
+          <button type="submit" class="btn btn--gold" id="presenceSend">Confirmer ma présence</button>
+          <p class="form__status" id="presenceStatus" role="status"></p>
         </div>
 
-        <label>Votre prénom (et nom)
-          <input type="text" id="wishName" maxlength="80" autocomplete="name" placeholder="Ex. Marie Dupont">
-        </label>
-        <fieldset class="kinds">
-          <legend>Un mot pour nous <em>(facultatif)</em></legend>
-          <label><input type="radio" name="kind" value="Vœu" checked><span>💌 Un vœu</span></label>
-          <label><input type="radio" name="kind" value="Prière"><span>🙏 Une prière</span></label>
-        </fieldset>
-        <label>Votre message <em id="wishMsgHint">(facultatif si vous confirmez votre présence)</em>
-          <textarea id="wishMsg" rows="5" maxlength="1000" placeholder="Que Dieu bénisse votre union…"></textarea>
-        </label>
-        <input class="hp" type="text" id="wishWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="btn btn--gold" id="wishSend">Envoyer</button>
-        <p class="form__status" id="wishStatus" role="status"></p>
-        <p class="form__privacy">🔒 Votre message n’est lu que par les mariés.</p>
+        <div class="wishcard">
+          <h3>Un mot pour nous <em>(facultatif)</em></h3>
+          <fieldset class="kinds">
+            <legend class="sr">Type de message</legend>
+            <label><input type="radio" name="kind" value="Vœu" checked><span>💌 Un vœu</span></label>
+            <label><input type="radio" name="kind" value="Prière"><span>🙏 Une prière</span></label>
+          </fieldset>
+          <label>Votre message
+            <textarea id="wishMsg" rows="4" maxlength="1000" placeholder="Que Dieu bénisse votre union…"></textarea>
+          </label>
+          <input class="hp" type="text" id="wishWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn btn--outline" id="wishSend">Envoyer mon message</button>
+          <p class="form__status" id="wishStatus" role="status"></p>
+          <p class="form__privacy">🔒 Votre message n’est lu que par les mariés.</p>
+        </div>
       </form>
     </section>
 
@@ -298,10 +300,11 @@
       <div class="photos">
         <div class="photos__icon" aria-hidden="true">📷</div>
         <p id="photosText">Les photos du grand jour apparaîtront ici dès qu’elles seront ajoutées au dossier : chacun pourra les parcourir et télécharger les siennes.</p>
-        <a class="btn btn--gold" id="albumBtn" href="#" target="_blank" rel="noopener" hidden>📂 Ouvrir le dossier photos</a>
-        <div class="drive" id="driveWrap" hidden>
-          <iframe id="driveFrame" title="Dossier photos Google Drive" loading="lazy"></iframe>
+        <a class="btn btn--gold" id="albumBtn" href="https://drive.google.com/drive/folders/1zzSWdjg7MfBoSsXlEp2KA8Gc35DNnV-b?usp=sharing" target="_blank" rel="noopener">📂 Ouvrir le dossier photos</a>
+        <div class="drive" id="driveWrap">
+          <iframe id="driveFrame" title="Aperçu du dossier photos Google Drive" src="https://drive.google.com/embeddedfolderview?id=1zzSWdjg7MfBoSsXlEp2KA8Gc35DNnV-b#grid"></iframe>
         </div>
+        <p class="photos__hint">Cet aperçu se remplit tout seul dès qu’une photo est ajoutée au dossier.</p>
       </div>
     </section>
   </main>
@@ -313,7 +316,7 @@
     <p class="footer__thanks">Que Dieu vous bénisse abondamment 🙏</p>
   </footer>
 
-  <script src="cadeaux.js"></script>
-  <script src="script.js"></script>
+  <script src="cadeaux.js?v=6"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

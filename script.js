@@ -10,8 +10,8 @@ const CONFIG = {
 
   // Lieu
   venueName: "EEAM Kénitra",
-  venueAddress: "Kénitra, Maroc",          // ← mettez l'adresse exacte de la paroisse
-  mapQuery: "EEAM Kénitra Maroc",          // ← texte utilisé pour la carte intégrée
+  venueAddress: "Kénitra, Maroc",
+  mapQuery: "EEAM Kénitra Maroc",          // ← utilisé seulement si mapUrl est vide
   mapUrl: "https://maps.app.goo.gl/HXgkJa2NfwGNRgFg6", // ← lien exact (bouton « Itinéraire »)
 
   // Suivre la cérémonie à distance — laissez "" pour masquer un lien.
@@ -83,7 +83,8 @@ const CONFIG = {
    CODE — pas besoin de modifier en dessous
    ===================================================== */
 (function () {
-  const $ = (id) => document.getElementById(id);
+  // Si un élément manque dans la page, on renvoie un élément « poubelle » : le reste du site continue de fonctionner.
+  const $ = (id) => document.getElementById(id) || document.createElement("div");
   const params = new URLSearchParams(location.search);
   const start = new Date(CONFIG.startISO);
   const endpoint = CONFIG.sheetEndpoint || "";
@@ -95,6 +96,26 @@ const CONFIG = {
     return n;
   }
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  /* ---------- Compte à rebours (en premier : il ne dépend d'aucune autre partie du site) ---------- */
+  const pad = (n) => String(n).padStart(2, "0");
+  let timer = null;
+  function tick() {
+    const diff = start - new Date();
+    if (diff <= 0) {
+      $("countdown").hidden = true;
+      $("cdDone").hidden = false;
+      if (timer) clearInterval(timer);
+      return;
+    }
+    const s = Math.floor(diff / 1000);
+    $("cdDays").textContent = Math.floor(s / 86400);
+    $("cdHours").textContent = pad(Math.floor((s % 86400) / 3600));
+    $("cdMins").textContent = pad(Math.floor((s % 3600) / 60));
+    $("cdSecs").textContent = pad(s % 60);
+  }
+  tick();
+  timer = setInterval(tick, 1000);
 
   /* ---------- Textes dépendant de la config ---------- */
   const longDate = new Intl.DateTimeFormat("fr-FR", {
@@ -111,7 +132,6 @@ const CONFIG = {
 
   const q = encodeURIComponent(CONFIG.mapQuery);
   $("mapLink").href = CONFIG.mapUrl || ("https://maps.google.com/?q=" + q);
-  $("mapFrame").src = "https://maps.google.com/maps?q=" + q + "&output=embed&z=15";
 
   /* ---------- Suivre à distance : Google Meet, Facebook, YouTube ---------- */
   const REMOTE = [
@@ -145,7 +165,6 @@ const CONFIG = {
     const m = CONFIG.albumUrl.match(/\/folders\/([A-Za-z0-9_-]+)/) || CONFIG.albumUrl.match(/[?&]id=([A-Za-z0-9_-]+)/);
     if (m) {
       $("driveFrame").src = "https://drive.google.com/embeddedfolderview?id=" + m[1] + "#grid";
-      $("driveWrap").hidden = false;
     }
   }
 
@@ -451,25 +470,7 @@ const CONFIG = {
     document.querySelectorAll('[data-optional="gifts"]').forEach((n) => (n.hidden = true));
   }
 
-  /* ---------- Compte à rebours ---------- */
-  const pad = (n) => String(n).padStart(2, "0");
-  let timer = null;
-  function tick() {
-    const diff = start - new Date();
-    if (diff <= 0) {
-      $("countdown").hidden = true;
-      $("cdDone").hidden = false;
-      if (timer) clearInterval(timer);
-      return;
-    }
-    const s = Math.floor(diff / 1000);
-    $("cdDays").textContent = Math.floor(s / 86400);
-    $("cdHours").textContent = pad(Math.floor((s % 86400) / 3600));
-    $("cdMins").textContent = pad(Math.floor((s % 3600) / 60));
-    $("cdSecs").textContent = pad(s % 60);
-  }
-  tick();
-  timer = setInterval(tick, 1000);
+
 
   /* ---------- Menu mobile ---------- */
   const burger = $("burger"), links = $("navLinks");
@@ -481,28 +482,37 @@ const CONFIG = {
   links.addEventListener("click", (e) => { if (e.target.tagName === "A") closeMenu(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
-  /* ---------- Vœux & prières : envoyés en privé vers votre Google Sheet ---------- */
-  const wishStatus = $("wishStatus");
-  function wishMsg(text, kind) {
-    wishStatus.textContent = text;
-    wishStatus.className = "form__status" + (kind ? " is-" + kind : "");
+  /* ---------- Présence, vœux & prières : envoyés en privé vers votre Google Sheet ---------- */
+  function wishMsg(text, kind, where) {
+    ["presenceStatus", "wishStatus"].forEach((id) => { $(id).textContent = ""; $(id).className = "form__status"; });
+    const t = $(where === "presence" ? "presenceStatus" : "wishStatus");
+    t.textContent = text;
+    t.className = "form__status" + (kind ? " is-" + kind : "");
   }
+  const sendBtns = [$("presenceSend"), $("wishSend")];
+  let lastBtn = "wish";
+  $("presenceSend").addEventListener("click", () => { lastBtn = "presence"; });
+  $("wishSend").addEventListener("click", () => { lastBtn = "wish"; });
+
   if (!hasBackend && !demo) {
-    $("wishSend").disabled = true;
-    wishMsg("L'envoi de vœux et de prières ouvrira très bientôt. Merci de votre patience 🙏");
+    sendBtns.forEach((b) => (b.disabled = true));
+    wishMsg("L'envoi ouvrira très bientôt. Merci de votre patience 🙏", "", "wish");
   }
 
   $("wishForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+    const from = (e.submitter && e.submitter.id === "presenceSend") ? "presence" : (e.submitter ? "wish" : lastBtn);
     const name = $("wishName").value.trim();
     const msg = $("wishMsg").value.trim();
     const kind = (document.querySelector('input[name="kind"]:checked') || {}).value || "Vœu";
     const presence = (document.querySelector('input[name="presence"]:checked') || {}).value || "";
-    if (!msg && !presence) { wishMsg("Écrivez un message ou confirmez votre présence.", "err"); return; }
-    if (presence && !name) { wishMsg("Merci d'indiquer votre nom pour confirmer votre présence.", "err"); $("wishName").focus(); return; }
 
-    $("wishSend").disabled = true;
-    wishMsg("Envoi en cours…");
+    if (from === "presence" && !presence) { wishMsg("Choisissez « En présentiel » ou « En ligne ».", "err", "presence"); return; }
+    if (from === "wish" && !msg) { wishMsg("Écrivez votre vœu ou votre prière avant d'envoyer.", "err", "wish"); return; }
+    if (presence && !name) { wishMsg("Merci d'indiquer votre nom pour confirmer votre présence.", "err", from); $("wishName").focus(); return; }
+
+    sendBtns.forEach((b) => (b.disabled = true));
+    wishMsg("Envoi en cours…", "", from);
     try {
       if (hasBackend) {
         const res = await post({ action: "wish", name, kind, message: msg, presence, website: $("wishWebsite").value });
@@ -513,11 +523,10 @@ const CONFIG = {
       const parts = [];
       if (msg) parts.push(kind === "Prière" ? "votre prière nous est bien parvenue" : "votre vœu nous est bien parvenu");
       if (presence) parts.push(presence === "En ligne" ? "nous avons noté que vous serez avec nous en ligne" : "nous avons noté que vous serez avec nous en présentiel");
-      const text = parts.join(" et ");
-      wishMsg("Merci" + first + " ! " + cap(text) + " 💌", "ok");
+      wishMsg("Merci" + first + " ! " + cap(parts.join(" et ")) + " 💌", "ok", from);
     } catch (err) {
-      wishMsg("L'envoi a échoué. Vérifiez votre connexion puis réessayez.", "err");
+      wishMsg("L'envoi a échoué. Vérifiez votre connexion puis réessayez.", "err", from);
     }
-    $("wishSend").disabled = false;
+    sendBtns.forEach((b) => (b.disabled = false));
   });
 })();

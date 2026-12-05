@@ -82,6 +82,15 @@ a { color: inherit; }
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; z-index: -1;
   background: linear-gradient(180deg, transparent, var(--navy-950));
 }
+.hero__layout { display: grid; justify-items: center; align-items: center; gap: 16px; width: 100%; max-width: 1040px; }
+.hero__text { text-align: center; color: #fff; text-shadow: 0 2px 18px rgba(5, 10, 43, .75); }
+.hero__kicker { color: var(--gold-300); font-size: .78rem; letter-spacing: 3.5px; text-transform: uppercase; font-weight: 800; }
+.hero__title { font: 400 clamp(2.6rem, 10.5vw, 4.4rem)/1.02 var(--font-script); color: #fff; margin: 6px 0 4px; }
+.hero__title span { color: var(--gold-300); }
+.hero__names { font: 600 1.35rem var(--font-title); letter-spacing: 1px; color: #f6e7bd; }
+.hero__names i { font-style: normal; color: var(--gold-300); }
+.hero__when { margin-top: 10px; font-weight: 700; letter-spacing: 1.2px; color: #fff; }
+.hero__where { font-size: .95rem; color: #f6e7bd; }
 .hero__poster { margin: 0; line-height: 0; }
 .hero__poster img {
   display: block;
@@ -91,6 +100,14 @@ a { color: inherit; }
   border-radius: 22px;
   border: 2px solid rgba(236, 200, 106, .75);
   box-shadow: var(--shadow-lg), 0 0 80px rgba(212, 165, 55, .18);
+}
+@media (min-width: 900px) {
+  .hero__layout { grid-template-columns: auto minmax(0, 1fr); gap: 64px; justify-items: start; }
+  .hero__poster { order: -1; }
+  .hero__text { text-align: left; }
+  .hero__title { font-size: clamp(3.6rem, 6vw, 5.6rem); }
+  .hero__names { font-size: 1.7rem; }
+  .hero__when { font-size: 1.1rem; }
 }
 .hero__more {
   display: grid; justify-items: center; color: #f6e7bd; text-decoration: none;
@@ -214,7 +231,20 @@ a { color: inherit; }
 .giftcard--taken img { filter: grayscale(1); }
 
 /* ---------- COMPTES BANCAIRES ---------- */
-.accounts { margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 22px; text-align: left; }
+.accounts { margin-top: 26px; display: grid; gap: 34px; text-align: left; }
+.accounts__title { font: 600 1.45rem var(--font-title); color: var(--navy-900); text-align: center; margin-bottom: 14px; }
+.accounts__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 22px; }
+.bank__value--soon { font-weight: 600; font-style: italic; color: var(--muted); }
+
+/* ---------- SUIVRE À DISTANCE ---------- */
+.remote { margin: 22px auto 0; max-width: 820px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px; }
+.remote__btn { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px; background: #fff; color: var(--navy-900); text-decoration: none; text-align: left; border: 2px solid var(--line); box-shadow: var(--shadow); transition: transform .15s, border-color .15s; }
+.remote__btn:hover, .remote__btn:focus-visible { transform: translateY(-2px); border-color: var(--gold-500); }
+.remote__icon { flex: none; width: 46px; height: 46px; display: grid; place-items: center; font-size: 1.5rem; border-radius: 14px; background: var(--royal-soft); }
+.remote__txt { display: grid; gap: 2px; min-width: 0; }
+.remote__txt b { font-size: 1.05rem; }
+.remote__txt small { color: var(--muted); font-size: .82rem; }
+.remote__note { margin: 16px auto 0; max-width: 620px; font-size: .85rem; color: var(--muted); font-style: italic; }
 .bank { background: #fff; border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
 .bank__head {
   display: flex; align-items: center; gap: 14px; padding: 18px 20px; color: #fff;
@@ -229,7 +259,7 @@ a { color: inherit; }
 .bank__row:last-of-type { border-bottom: 0; }
 .bank__label { font-size: .7rem; letter-spacing: 1.8px; text-transform: uppercase; color: var(--gold-700); font-weight: 800; }
 .bank__value { font-weight: 700; color: var(--ink); font-size: 1.02rem; word-break: break-word; }
-.bank__value--num { font-size: 1.12rem; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.bank__value--num { font-size: clamp(.92rem, 4.3vw, 1.12rem); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
 .bank__row .btn { margin-top: 8px; width: 100%; }
 .bank__note { margin-top: 4px; padding: 10px 14px; border-radius: 12px; background: var(--cream); font-size: .86rem; color: var(--muted); }
 
@@ -244,10 +274,11 @@ a { color: inherit; }
 .form textarea { resize: vertical; min-height: 120px; }
 .form input:focus, .form textarea:focus, .dialog__form input:focus { outline: 3px solid rgba(212, 165, 55, .45); border-color: var(--gold-500); }
 .kinds { border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kinds legend em { font-weight: 400; color: var(--muted); }
 .kinds legend { font-size: .9rem; font-weight: 700; color: var(--navy-900); margin-bottom: 8px; }
 .kinds label { display: block; cursor: pointer; }
 .kinds input { position: absolute; opacity: 0; }
-.kinds span { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 14px; border: 2px solid #d7ccb6; background: var(--cream); font-weight: 700; transition: .15s; }
+.kinds span { padding: 6px 10px; text-align: center; display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 14px; border: 2px solid #d7ccb6; background: var(--cream); font-weight: 700; transition: .15s; }
 .kinds input:checked + span { border-color: var(--gold-500); background: #fff3d1; color: var(--navy-900); box-shadow: 0 4px 14px rgba(212, 165, 55, .3); }
 .kinds input:focus-visible + span { outline: 3px solid var(--gold-500); outline-offset: 2px; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
@@ -288,7 +319,7 @@ a { color: inherit; }
   .nav__links.open { max-height: 420px; border-bottom: 1px solid rgba(236, 200, 106, .25); }
   .nav__links a { padding: 16px 24px; border-radius: 0; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 1rem; }
   .hero { padding: 74px 14px 22px; min-height: 0; }
-  .hero__poster img { max-height: calc(100svh - 130px); border-radius: 18px; }
+  .hero__poster img { max-height: calc(100svh - 270px); min-height: 300px; border-radius: 18px; }
   .place { grid-template-columns: 1fr; }
   .section { padding: 68px 16px; }
   .welcome { padding: 64px 16px 70px; }

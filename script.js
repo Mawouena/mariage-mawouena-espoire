@@ -14,11 +14,15 @@ const CONFIG = {
   mapQuery: "EEAM Kénitra Maroc",          // ← texte utilisé pour la carte intégrée
   mapUrl: "https://maps.app.goo.gl/HXgkJa2NfwGNRgFg6", // ← lien exact (bouton « Itinéraire »)
 
-  // Suivi en direct (ex. lien Google Meet) — laisser "" pour masquer le bouton
-  liveUrl: "",
+  // Suivre la cérémonie à distance — laissez "" pour masquer un lien.
+  remote: {
+    meet: "https://meet.google.com/mrx-hxsk-qwe",
+    facebook: "https://web.facebook.com/p/Eeam-Kenitra-100066391497147/?_rdc=1&_rdr",
+    youtube: "https://www.youtube.com/@eeamkenitra1316"
+  },
 
   // Dossier Google Drive des photos (partagé en « Tous les utilisateurs disposant du lien »).
-  // Il s'affiche sur le site à partir du jour de la cérémonie (ajoutez ?photos=1 à l'adresse pour le voir avant).
+  // Son aperçu est toujours visible sur le site ; les photos s'y affichent dès qu'elles sont ajoutées au dossier.
   albumUrl: "https://drive.google.com/drive/folders/1zzSWdjg7MfBoSsXlEp2KA8Gc35DNnV-b?usp=sharing",
 
   // Adresse de votre Google Apps Script (se termine par /exec) : elle sert à la fois
@@ -27,19 +31,43 @@ const CONFIG = {
   sheetEndpoint: "https://script.google.com/macros/s/AKfycbxsM5LeMTtwEaBRCd9WuKtvIeckTS7BHrJ22C-KR4qXAoTOoMi2UtpmX1osBk54sFmuuw/exec",
 
   // Comptes pour les virements — laisser la liste vide [] pour masquer ce bloc.
-  // ribGroups : découpage d'affichage du RIB (la valeur copiée reste sans espaces).
+  // group     : "maroc" ou "france" (sert à regrouper les cartes ; l'ordre de la liste est conservé)
+  // kind      : "wero" pour un transfert par numéro de téléphone (champ phone), sinon virement bancaire
+  // ribGroups : découpage d'affichage du RIB (la valeur copiée reste sans espaces)
+  // ribPending: true tant que le RIB n'est pas connu (affiche « bientôt disponible »)
   transfers: [
     {
-      tag: "Maroc",
-      title: "Depuis le Maroc",
-      holder: "Melchisédek LOUNKOU",
+      group: "maroc",
+      tag: "Maroc · BMCE",
+      title: "Virement BMCE",
+      holder: "Melchisédek LONKOU",
+      bank: "BMCE Bank",
       rib: "011330000012200000373852",
       ribGroups: [3, 3, 16, 2],
       note: "Merci d'indiquer votre nom en référence du virement."
     },
     {
+      group: "maroc",
+      tag: "Maroc · CIH",
+      title: "Virement CIH",
+      holder: "Nelly Audrey YAO LOU",
+      bank: "CIH Bank",
+      ribPending: true,
+      note: "Merci d'indiquer votre nom en référence du virement."
+    },
+    {
+      group: "france",
+      kind: "wero",
+      tag: "France · Wero",
+      title: "Transfert Wero",
+      holder: "Marie DJIKPO",
+      phone: "0605697756",
+      note: "Envoi instantané au numéro de téléphone ci-dessous. Merci d'indiquer votre nom dans le message."
+    },
+    {
+      group: "france",
       tag: "France · Étranger",
-      title: "Depuis la France / l'étranger",
+      title: "Virement bancaire",
       holder: "Marie DJIKPO",
       bank: "BNP Paribas — Orvault Pt Cens (01949)",
       rib: "30004019490000076440769",
@@ -73,6 +101,8 @@ const CONFIG = {
   }).format(start);
 
   $("heroDate").textContent = cap(longDate) + " · " + CONFIG.venueName;
+  $("heroWhen").textContent = cap(longDate) + " · " + CONFIG.startLabel;
+  $("remoteTime").textContent = CONFIG.startLabel;
   $("progDate").textContent = cap(longDate) + " · Début de la célébration à " + CONFIG.startLabel;
   $("lieuDate").textContent = cap(longDate);
   $("timeLabel").textContent = CONFIG.startLabel;
@@ -83,7 +113,28 @@ const CONFIG = {
   $("mapLink").href = CONFIG.mapUrl || ("https://maps.google.com/?q=" + q);
   $("mapFrame").src = "https://maps.google.com/maps?q=" + q + "&output=embed&z=15";
 
-  if (CONFIG.liveUrl) { $("liveBtn").href = CONFIG.liveUrl; $("liveBtn").hidden = false; }
+  /* ---------- Suivre à distance : Google Meet, Facebook, YouTube ---------- */
+  const REMOTE = [
+    { key: "meet", icon: "🎥", label: "Google Meet", sub: "Rejoindre la visioconférence" },
+    { key: "facebook", icon: "📘", label: "Facebook", sub: "Page de l'EEAM Kénitra" },
+    { key: "youtube", icon: "▶️", label: "YouTube", sub: "Chaîne de l'EEAM Kénitra" }
+  ];
+  const remote = CONFIG.remote || {};
+  let remoteCount = 0;
+  REMOTE.forEach((r) => {
+    const url = remote[r.key];
+    if (!url || !/^https?:\/\//i.test(url)) return;
+    const a = el("a", "remote__btn remote__btn--" + r.key);
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    a.appendChild(el("span", "remote__icon", r.icon));
+    const t = el("span", "remote__txt");
+    t.appendChild(el("b", null, r.label));
+    t.appendChild(el("small", null, r.sub));
+    a.appendChild(t);
+    $("remoteList").appendChild(a);
+    remoteCount++;
+  });
+  if (remoteCount) { $("remoteBlock").hidden = false; $("liveBtn").hidden = false; }
 
   /* ---------- Photos : dossier Google Drive (cadre toujours visible ; les photos s'y affichent dès qu'elles sont ajoutées au dossier) ---------- */
   if (CONFIG.albumUrl) {
@@ -129,12 +180,37 @@ const CONFIG = {
   };
   const groupIban = (s) => s.replace(/(.{4})/g, "$1 ").trim();
 
+  const PHONE_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/><path d="M10 6.5h4"/></svg>';
+
+  const GROUPS = {
+    maroc: { title: "🇲🇦 Depuis le Maroc" },
+    france: { title: "🌍 Depuis la France / l'étranger" }
+  };
+  const groupGrids = {};
+  function gridFor(key) {
+    const g = GROUPS[key] ? key : "autre";
+    if (!groupGrids[g]) {
+      const wrap = el("div", "accounts__group");
+      if (GROUPS[g]) wrap.appendChild(el("h4", "accounts__title", GROUPS[g].title));
+      const grid = el("div", "accounts__grid");
+      wrap.appendChild(grid);
+      groupGrids[g] = grid;
+      $("accountList").appendChild(wrap);
+    }
+    return groupGrids[g];
+  }
+
   const transfers = Array.isArray(CONFIG.transfers) ? CONFIG.transfers : [];
-  transfers.forEach((acc) => {
-    const card = el("article", "bank");
+  // Ordre d'affichage : Maroc d'abord, puis France / étranger ; l'ordre de la liste est conservé dans chaque groupe.
+  const ordered = ["maroc", "france"].flatMap((k) => transfers.filter((t) => t.group === k))
+    .concat(transfers.filter((t) => t.group !== "maroc" && t.group !== "france"));
+  ordered.forEach((acc) => {
+    const card = el("article", "bank" + (acc.kind === "wero" ? " bank--wero" : ""));
 
     const head = el("header", "bank__head");
-    const logo = el("span", "bank__logo"); logo.innerHTML = BANK_ICON;
+    const logo = el("span", "bank__logo"); logo.innerHTML = acc.kind === "wero" ? PHONE_ICON : BANK_ICON;
     const titles = el("div");
     titles.appendChild(el("div", "bank__tag", acc.tag || "Virement"));
     titles.appendChild(el("h4", null, acc.title || "Virement bancaire"));
@@ -149,15 +225,22 @@ const CONFIG = {
       if (copyValue) r.appendChild(copyButton(copyValue, "Copier le " + label));
       body.appendChild(r);
     }
-    if (acc.holder) row("Titulaire", acc.holder);
+    if (acc.holder) row(acc.kind === "wero" ? "Bénéficiaire" : "Titulaire", acc.holder);
     if (acc.bank) row("Banque", acc.bank);
+    if (acc.phone) row("Numéro Wero", groupBy(acc.phone, [2, 2, 2, 2, 2]), acc.phone, true);
     if (acc.rib) row("RIB", groupBy(acc.rib, acc.ribGroups), acc.rib, true);
+    else if (acc.ribPending) {
+      const r = el("div", "bank__row");
+      r.appendChild(el("span", "bank__label", "RIB"));
+      r.appendChild(el("span", "bank__value bank__value--soon", "Bientôt disponible"));
+      body.appendChild(r);
+    }
     if (acc.iban) row("IBAN", groupIban(acc.iban), acc.iban, true);
     if (acc.bic) row("BIC", acc.bic, acc.bic, true);
     if (acc.note) body.appendChild(el("p", "bank__note", acc.note));
     card.appendChild(body);
 
-    $("accountList").appendChild(card);
+    gridFor(acc.group).appendChild(card);
   });
   if (transfers.length) $("transferBlock").hidden = false;
 
@@ -414,17 +497,24 @@ const CONFIG = {
     const name = $("wishName").value.trim();
     const msg = $("wishMsg").value.trim();
     const kind = (document.querySelector('input[name="kind"]:checked') || {}).value || "Vœu";
-    if (!msg) { wishMsg("Merci d'écrire votre message.", "err"); return; }
+    const presence = (document.querySelector('input[name="presence"]:checked') || {}).value || "";
+    if (!msg && !presence) { wishMsg("Écrivez un message ou confirmez votre présence.", "err"); return; }
+    if (presence && !name) { wishMsg("Merci d'indiquer votre nom pour confirmer votre présence.", "err"); $("wishName").focus(); return; }
 
     $("wishSend").disabled = true;
     wishMsg("Envoi en cours…");
     try {
       if (hasBackend) {
-        const res = await post({ action: "wish", name, kind, message: msg, website: $("wishWebsite").value });
+        const res = await post({ action: "wish", name, kind, message: msg, presence, website: $("wishWebsite").value });
         if (!res || !res.ok) throw new Error("échec");
       }
       $("wishForm").reset();
-      wishMsg("Merci" + (name ? " " + name.split(" ")[0] : "") + " ! " + (kind === "Prière" ? "Votre prière nous est bien parvenue" : "Votre vœu nous est bien parvenu") + " 💌", "ok");
+      const first = name ? " " + name.split(" ")[0] : "";
+      const parts = [];
+      if (msg) parts.push(kind === "Prière" ? "votre prière nous est bien parvenue" : "votre vœu nous est bien parvenu");
+      if (presence) parts.push(presence === "En ligne" ? "nous avons noté que vous serez avec nous en ligne" : "nous avons noté que vous serez avec nous en présentiel");
+      const text = parts.join(" et ");
+      wishMsg("Merci" + first + " ! " + cap(text) + " 💌", "ok");
     } catch (err) {
       wishMsg("L'envoi a échoué. Vérifiez votre connexion puis réessayez.", "err");
     }

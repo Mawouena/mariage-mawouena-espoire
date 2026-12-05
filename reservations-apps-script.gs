@@ -6,7 +6,8 @@
  * - GET  : renvoie la liste des identifiants de cadeaux déjà choisis (aucun nom).
  * - POST : { action: "reserve", id, label, name, contact, token } → réserve si le cadeau est libre
  *          { action: "cancel",  id, token }                       → annule (jeton de l'invité requis)
- *          { action: "wish",    name, kind, message, website }    → enregistre un vœu / une prière
+ *          { action: "wish",    name, kind, message, presence, website } → enregistre un vœu / une prière
+ *                                                             et/ou la présence (« Présentiel » ou « En ligne »)
  * Les noms, contacts et messages restent dans le Sheet : vous seul(e) les voyez.
  */
 const SHEET_NAME = 'Reservations';
@@ -30,9 +31,11 @@ function wishSheet_() {
   let sh = ss.getSheetByName(WISH_SHEET);
   if (!sh) {
     sh = ss.insertSheet(WISH_SHEET);
-    sh.appendRow(['Date', 'Nom', 'Type', 'Message']);
+    sh.appendRow(['Date', 'Nom', 'Type', 'Message', 'Présence']);
     sh.setFrozenRows(1);
   }
+  // Classeur créé avant l'ajout de la présence : on ajoute le titre de la colonne E.
+  if (!sh.getRange(1, 5).getValue()) sh.getRange(1, 5).setValue('Présence');
   return sh;
 }
 
@@ -68,9 +71,10 @@ function doPost(e) {
     if (data.action === 'wish') {
       if (data.website) return json_({ ok: true });           // champ piège anti-robots : on ignore sans rien écrire
       const message = safe_(data.message, 1000);
-      if (!message) return json_({ ok: false, error: 'missing' });
-      const kind = data.kind === 'Prière' ? 'Prière' : 'Vœu';
-      wishSheet_().appendRow([new Date(), safe_(data.name, 80) || 'Anonyme', kind, message]);
+      const presence = data.presence === 'Présentiel' ? 'Présentiel' : (data.presence === 'En ligne' ? 'En ligne' : '');
+      if (!message && !presence) return json_({ ok: false, error: 'missing' });
+      const kind = !message ? '' : (data.kind === 'Prière' ? 'Prière' : 'Vœu');
+      wishSheet_().appendRow([new Date(), safe_(data.name, 80) || 'Anonyme', kind, message, presence]);
       return json_({ ok: true });
     }
 

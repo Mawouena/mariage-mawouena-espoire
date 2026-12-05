@@ -53,10 +53,19 @@
     <!-- ACCUEIL : l'affiche est la première chose que l'on voit -->
     <section class="hero" id="accueil">
       <div class="hero__bg" aria-hidden="true"></div>
-      <figure class="hero__poster">
-        <img src="assets/affiche.jpg" width="900" height="1272"
-             alt="Save the Date — Espoire et Mawouéna, bénédiction nuptiale, 26.12.2026">
-      </figure>
+      <div class="hero__layout">
+        <div class="hero__text">
+          <p class="hero__kicker">✦ Save the date ✦</p>
+          <h2 class="hero__title">Bénédiction <span>nuptiale</span></h2>
+          <p class="hero__names">Espoire <i>&amp;</i> Mawouéna</p>
+          <p class="hero__when" id="heroWhen">Samedi 26 décembre 2026 · 13h00</p>
+          <p class="hero__where">EEAM Kénitra, Maroc</p>
+        </div>
+        <figure class="hero__poster">
+          <img src="assets/affiche.jpg" width="900" height="1272"
+               alt="Save the Date — Espoire et Mawouéna, bénédiction nuptiale, 26.12.2026">
+        </figure>
+      </div>
       <a class="hero__more" href="#bienvenue" aria-label="Découvrir les informations"><span>Découvrir</span><i aria-hidden="true">⌄</i></a>
     </section>
 
@@ -81,7 +90,7 @@
       <div class="welcome__cta">
         <a class="btn btn--gold" href="#programme">Voir le programme</a>
         <a class="btn btn--ghost" href="#lieu">Lieu &amp; itinéraire</a>
-        <a class="btn btn--ghost" id="liveBtn" href="#" target="_blank" rel="noopener" hidden>Suivre en direct</a>
+        <a class="btn btn--ghost" id="liveBtn" href="#distance" hidden>Suivre à distance</a>
       </div>
     </section>
 
@@ -101,7 +110,7 @@
           </li>
           <li class="step">
             <div class="step__time"><b>13h30</b><small>25 min</small></div>
-            <div class="step__body"><h4>Prédication</h4><p>Message du Pasteur David Hall.</p></div>
+            <div class="step__body"><h4>Prédication</h4><p>Un petit message du pasteur célébrant.</p></div>
           </li>
           <li class="step step--key">
             <div class="step__time"><b>13h55</b><small>20 min</small></div>
@@ -171,7 +180,7 @@
     <section class="section" id="invitation">
       <p class="eyebrow">✦ Faire-part ✦</p>
       <h2>Invitation</h2>
-      <p class="section__sub">Les cartons d’invitation, à télécharger et à partager autour de vous.</p>
+      <p class="section__sub">Les cartons d’invitation : vous pouvez les télécharger.</p>
       <div class="divider" aria-hidden="true">♦</div>
       <div class="posters">
         <figure class="poster poster--wide">
@@ -179,8 +188,8 @@
           <figcaption><a class="btn btn--outline btn--small" href="assets/invitation-paysage.jpg" download>⬇ Télécharger</a></figcaption>
         </figure>
         <figure class="poster poster--tall">
-          <img src="assets/invitation-portrait.jpg" width="900" height="1599" alt="Invitation en format portrait, idéale pour WhatsApp et les statuts" loading="lazy">
-          <figcaption><a class="btn btn--outline btn--small" href="assets/invitation-portrait.jpg" download>⬇ Télécharger (format statut)</a></figcaption>
+          <img src="assets/invitation-portrait.jpg" width="900" height="1599" alt="Invitation à la bénédiction nuptiale de Mawouéna et Espoire, format portrait" loading="lazy">
+          <figcaption><a class="btn btn--outline btn--small" href="assets/invitation-portrait.jpg" download>⬇ Télécharger (format portrait)</a></figcaption>
         </figure>
       </div>
     </section>
@@ -202,6 +211,17 @@
         <p class="gift__count" id="giftCount" hidden></p>
         <p class="gift__notice" id="giftNotice" role="status" hidden></p>
         <div class="giftgrid" id="giftGrid"></div>
+      </div>
+
+      <div class="gift__block" id="remoteBlock" hidden>
+        <h3 class="subhead" id="distance">📡 Suivre la cérémonie à distance</h3>
+        <p class="gift__help">
+          Vous êtes à l’étranger ou vous ne pouvez pas vous déplacer&nbsp;? Suivez la bénédiction en direct
+          le jour J, à partir de <span id="remoteTime">13h00</span> (heure du Maroc), en vous connectant sur
+          l’un des liens ci-dessous.
+        </p>
+        <div class="remote" id="remoteList"></div>
+        <p class="remote__note">Les liens Facebook et YouTube sont ceux de l’Église Évangélique au Maroc (EEAM), paroisse de Kénitra, où se déroule la cérémonie.</p>
       </div>
 
       <div class="gift__block" id="transferBlock" hidden>
@@ -236,10 +256,11 @@
     <!-- VŒUX & PRIÈRES -->
     <section class="section" id="voeux">
       <p class="eyebrow">✦ Un mot pour nous ✦</p>
-      <h2>Vœux &amp; prières</h2>
+      <h2>Vœux, prières &amp; présence</h2>
       <p class="section__sub">
         Un livre d’or vous attendra sur place : n’hésitez pas à le signer. Et si vous souhaitez nous adresser
-        un vœu ou une prière ici, nous le lirons avec beaucoup de joie.
+        un vœu ou une prière ici, nous le lirons avec beaucoup de joie. Vous pouvez aussi nous confirmer
+        votre présence.
       </p>
       <div class="divider" aria-hidden="true">♦</div>
 
@@ -252,9 +273,14 @@
         <label>Votre prénom (et nom)
           <input type="text" id="wishName" maxlength="80" autocomplete="name" placeholder="Ex. Marie Dupont">
         </label>
-        <label>Votre message
-          <textarea id="wishMsg" rows="5" maxlength="1000" required placeholder="Que Dieu bénisse votre union…"></textarea>
+        <label>Votre message <em id="wishMsgHint">(facultatif si vous confirmez seulement votre présence)</em>
+          <textarea id="wishMsg" rows="5" maxlength="1000" placeholder="Que Dieu bénisse votre union…"></textarea>
         </label>
+        <fieldset class="kinds kinds--presence">
+          <legend>Je confirme ma présence <em>(facultatif)</em></legend>
+          <label><input type="radio" name="presence" value="Présentiel"><span>⛪ En présentiel</span></label>
+          <label><input type="radio" name="presence" value="En ligne"><span>💻 En ligne</span></label>
+        </fieldset>
         <input class="hp" type="text" id="wishWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="btn btn--gold" id="wishSend">Envoyer</button>
         <p class="form__status" id="wishStatus" role="status"></p>

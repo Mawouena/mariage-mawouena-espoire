@@ -52,7 +52,8 @@ const CONFIG = {
       title: "Virement CIH",
       holder: "Nelly Audrey YAO LOU",
       bank: "CIH Bank",
-      ribPending: true,
+      rib: "230450248557021100200094",
+      ribGroups: [3, 3, 16, 2],
       note: "Merci d'indiquer votre nom en référence du virement."
     },
     {
@@ -101,7 +102,6 @@ const CONFIG = {
   }).format(start);
 
   $("heroDate").textContent = cap(longDate) + " · " + CONFIG.venueName;
-  $("heroWhen").textContent = cap(longDate) + " · " + CONFIG.startLabel;
   $("remoteTime").textContent = CONFIG.startLabel;
   $("progDate").textContent = cap(longDate) + " · Début de la célébration à " + CONFIG.startLabel;
   $("lieuDate").textContent = cap(longDate);

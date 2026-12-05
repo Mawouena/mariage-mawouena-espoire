@@ -41,7 +41,7 @@
       <a href="#lieu">Lieu</a>
       <a href="#invitation">Faire-part</a>
       <a href="#cadeaux" data-optional="gifts">Cadeaux</a>
-      <a href="#voeux">Vœux</a>
+      <a href="#voeux">Présence &amp; vœux</a>
       <a href="#photos">Photos</a>
     </nav>
     <button class="nav__burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
@@ -54,13 +54,7 @@
     <section class="hero" id="accueil">
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="hero__layout">
-        <div class="hero__text">
-          <p class="hero__kicker">✦ Save the date ✦</p>
-          <h2 class="hero__title">Bénédiction <span>nuptiale</span></h2>
-          <p class="hero__names">Espoire <i>&amp;</i> Mawouéna</p>
-          <p class="hero__when" id="heroWhen">Samedi 26 décembre 2026 · 13h00</p>
-          <p class="hero__where">EEAM Kénitra, Maroc</p>
-        </div>
+        <h2 class="hero__title">Bénédiction <span>nuptiale</span></h2>
         <figure class="hero__poster">
           <img src="assets/affiche.jpg" width="900" height="1272"
                alt="Save the Date — Espoire et Mawouéna, bénédiction nuptiale, 26.12.2026">
@@ -74,7 +68,7 @@
       <h1>Mawouéna <span class="amp">&amp;</span> Espoire</h1>
       <p class="welcome__date" id="heroDate">Samedi 26 décembre 2026 · EEAM Kénitra</p>
       <p class="welcome__text">
-        Deux cœurs, une promesse, une vie à construire ensemble. C'est avec joie et reconnaissance
+        C'est avec une immense joie et reconnaissance
         envers Dieu que nous vous invitons à partager avec nous ce moment de bénédiction de notre union.
       </p>
       <p class="verse">« L’Éternel a fait pour nous de grandes choses ; nous sommes dans la joie. »<span>Psaumes 126 : 3</span></p>
@@ -90,6 +84,7 @@
       <div class="welcome__cta">
         <a class="btn btn--gold" href="#programme">Voir le programme</a>
         <a class="btn btn--ghost" href="#lieu">Lieu &amp; itinéraire</a>
+        <a class="btn btn--ghost" href="#presence">Confirmer ma présence</a>
         <a class="btn btn--ghost" id="liveBtn" href="#distance" hidden>Suivre à distance</a>
       </div>
     </section>
@@ -126,7 +121,7 @@
           </li>
           <li class="step">
             <div class="step__time"><b>14h30</b><small>10 min</small></div>
-            <div class="step__body"><h4>Prière d’action de grâce</h4><p>Prière pour le couple et leur foyer.</p></div>
+            <div class="step__body"><h4>Adoration et action de grâce</h4><p>Prière ensemble avec et pour le couple.</p></div>
           </li>
           <li class="step">
             <div class="step__time"><b>14h40</b><small>≈ 5 min</small></div>
@@ -134,7 +129,7 @@
           </li>
           <li class="step step--end">
             <div class="step__time"><b>14h45</b><small>environ</small></div>
-            <div class="step__body"><h4>Fin de la cérémonie</h4><p>Place à la première danse et à la sortie du couple.</p></div>
+            <div class="step__body"><h4>Fin de la cérémonie</h4><p>Place à la sortie du couple.</p></div>
           </li>
         </ol>
         <p class="prog__note">Les horaires sont indicatifs et pourront être légèrement ajustés selon le rythme de la célébration.</p>
@@ -143,7 +138,6 @@
       <div class="prog">
         <h3 class="prog__title"><span aria-hidden="true">🥂</span> 2. Sortie du couple et moments de convivialité</h3>
         <ul class="tiles">
-          <li><i aria-hidden="true">💃</i><h4>Première danse</h4><p>Les mariés ouvrent la danse, puis sont rejoints par les autres couples.</p></li>
           <li><i aria-hidden="true">🕊️</i><h4>Sortie du couple</h4><p>Sortie officielle des mariés, suivie de quelques premières photos.</p></li>
           <li><i aria-hidden="true">🎂</i><h4>Coupure du gâteau</h4><p>Un moment symbolique, à l’extérieur.</p></li>
           <li><i aria-hidden="true">📸</i><h4>Photos avec les invités</h4><p>Avec les familles, les invités, les responsables et les proches.</p></li>
@@ -255,32 +249,38 @@
 
     <!-- VŒUX & PRIÈRES -->
     <section class="section" id="voeux">
-      <p class="eyebrow">✦ Un mot pour nous ✦</p>
-      <h2>Vœux, prières &amp; présence</h2>
+      <p class="eyebrow">✦ Soyez avec nous ✦</p>
+      <h2>Présence, vœux &amp; prières</h2>
       <p class="section__sub">
-        Un livre d’or vous attendra sur place : n’hésitez pas à le signer. Et si vous souhaitez nous adresser
-        un vœu ou une prière ici, nous le lirons avec beaucoup de joie. Vous pouvez aussi nous confirmer
-        votre présence.
+        Confirmez-nous votre présence, en présentiel ou en ligne. Si vous le souhaitez, ajoutez un vœu ou une prière :
+        nous le lirons avec beaucoup de joie. Un livre d’or vous attendra aussi sur place.
       </p>
       <div class="divider" aria-hidden="true">♦</div>
 
       <form class="form" id="wishForm" novalidate>
-        <fieldset class="kinds">
-          <legend>Vous souhaitez nous adresser…</legend>
-          <label><input type="radio" name="kind" value="Vœu" checked><span>💌 Un vœu</span></label>
-          <label><input type="radio" name="kind" value="Prière"><span>🙏 Une prière</span></label>
-        </fieldset>
+        <div class="presence" id="presence" role="group" aria-labelledby="presenceTitle">
+          <h3 id="presenceTitle">✅ Confirmez votre présence</h3>
+          <p>Le samedi 26 décembre, vous serez avec nous…</p>
+          <div class="presence__choices">
+            <label class="pchoice"><input type="radio" name="presence" value="Présentiel">
+              <span class="pchoice__box"><i aria-hidden="true">⛪</i><b>En présentiel</b><small>Je serai à l’église</small></span></label>
+            <label class="pchoice"><input type="radio" name="presence" value="En ligne">
+              <span class="pchoice__box"><i aria-hidden="true">💻</i><b>En ligne</b><small>Je suivrai à distance</small></span></label>
+          </div>
+          <p class="presence__hint">Indiquez simplement votre nom ci-dessous, puis cliquez sur « Envoyer ».</p>
+        </div>
+
         <label>Votre prénom (et nom)
           <input type="text" id="wishName" maxlength="80" autocomplete="name" placeholder="Ex. Marie Dupont">
         </label>
-        <label>Votre message <em id="wishMsgHint">(facultatif si vous confirmez seulement votre présence)</em>
+        <fieldset class="kinds">
+          <legend>Un mot pour nous <em>(facultatif)</em></legend>
+          <label><input type="radio" name="kind" value="Vœu" checked><span>💌 Un vœu</span></label>
+          <label><input type="radio" name="kind" value="Prière"><span>🙏 Une prière</span></label>
+        </fieldset>
+        <label>Votre message <em id="wishMsgHint">(facultatif si vous confirmez votre présence)</em>
           <textarea id="wishMsg" rows="5" maxlength="1000" placeholder="Que Dieu bénisse votre union…"></textarea>
         </label>
-        <fieldset class="kinds kinds--presence">
-          <legend>Je confirme ma présence <em>(facultatif)</em></legend>
-          <label><input type="radio" name="presence" value="Présentiel"><span>⛪ En présentiel</span></label>
-          <label><input type="radio" name="presence" value="En ligne"><span>💻 En ligne</span></label>
-        </fieldset>
         <input class="hp" type="text" id="wishWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="btn btn--gold" id="wishSend">Envoyer</button>
         <p class="form__status" id="wishStatus" role="status"></p>
